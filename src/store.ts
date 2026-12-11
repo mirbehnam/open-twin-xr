@@ -548,7 +548,7 @@ export const useTwin = create<TwinState>((set) => ({
   // is something a viewer opts into rather than something they have to notice.
   overlays: {},
   heartRateBpm: DEFAULT_BPM,
-  anatomyMode: 'hra-m',
+  anatomyMode: 'bodyparts3d',
   sex: 'male',
   atlasAvailability: null,
   overlayAvailability: null,
@@ -556,7 +556,7 @@ export const useTwin = create<TwinState>((set) => ({
   explode: 0,
   spin: !prefersReducedMotion(),
   theme: 'dark',
-  hiddenSystems: [],
+  hiddenSystems: ['musculoskeletal'],
   hiddenLayers: [],
   hullOpacity: 0.8,
   xray: 0,

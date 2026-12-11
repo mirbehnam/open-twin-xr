@@ -33,8 +33,10 @@ learning platform:
 - Persian product title and a mobile-friendly, RTL header.
 - Relative asset paths so the build can be embedded under
   `/labs/anatomy/` instead of only at the site root.
-- The bundled HRA male atlas is the default source; the model is loaded locally
-  and the application makes no network requests at runtime.
+- The bundled BodyParts3D atlas is the default source, with the HRA male atlas
+  available as a second source and five ANNY body envelopes for the skin layer.
+  Models are loaded locally and the application makes no network requests at
+  runtime.
 - The canvas and controls stack on phones, while the WebXR entry stays hidden
   where it cannot work.
 - The anatomy credit panel is retained because the HRA atlas is CC BY 4.0.
