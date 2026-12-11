@@ -14,6 +14,20 @@ import { useTwin, type AnatomyLayer } from '../store'
  * So the underlying layers are unchanged (the data keeps its fidelity) and only
  * the presentation groups them: Organs, Muscles, Skeleton.
  */
+const SYSTEM_FA: Record<string, string> = {
+  cardiovascular: 'دستگاه گردش خون',
+  musculoskeletal: 'دستگاه حرکتی',
+  respiratory: 'دستگاه تنفس',
+  metabolic: 'سوخت‌وساز',
+  nervous: 'دستگاه عصبی',
+  digestive: 'دستگاه گوارش',
+  endocrine: 'دستگاه درون‌ریز',
+  reproductive: 'دستگاه تولیدمثل',
+  integumentary: 'پوست',
+}
+
+const systemName = (id: string, fallback: string) => SYSTEM_FA[id] ?? fallback
+
 const LAYER_GROUPS: { label: string; layers: AnatomyLayer[]; title: string }[] = [
   { label: 'اندام‌ها', layers: ['organ'], title: 'احشا — قلب، ریه، روده، مغز' },
   { label: 'ماهیچه‌ها', layers: ['muscle'], title: 'ماهیچه اسکلتی' },
@@ -203,7 +217,7 @@ export function StructurePanel() {
               <button
                 onClick={() => toggleSystem(sys.id)}
                 aria-pressed={!off}
-                title={off ? `Show ${sys.name}` : `Hide ${sys.name}`}
+                title={off ? `نمایش ${systemName(sys.id, sys.name)}` : `پنهان کردن ${systemName(sys.id, sys.name)}`}
                 className={
                   'h-3.5 w-3.5 shrink-0 rounded-[4px] border transition ' +
                   (off ? 'border-line bg-transparent' : 'border-transparent')
@@ -224,7 +238,7 @@ export function StructurePanel() {
                       : 'text-ink/80 hover:text-ink')
                 }
               >
-                {sys.name}
+                {systemName(sys.id, sys.name)}
               </button>
               </div>
 

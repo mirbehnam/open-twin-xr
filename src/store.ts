@@ -577,8 +577,8 @@ export const useTwin = create<TwinState>((set) => ({
   annyPose: { ...POSE_NEUTRAL },
   annyRig: null,
   bodyMeasurements: null,
-  focusY: 0.95,
-  focusDistance: null,
+  focusY: 0.88,
+  focusDistance: 2.5,
 
   setData: (data) => set({ data }),
   setInterpretationDocument: (interpretationDocument) => set({ interpretationDocument }),
