@@ -196,7 +196,7 @@ export const ORGAN_OVERLAYS: Record<OrganOverlayId, OrganOverlay> = {
    */
   'beating-heart': {
     id: 'beating-heart',
-    label: 'Beating heart',
+    label: 'قلب تپنده',
     icon: '♥',
     url: './models/biv-heart.glb',
     licence: 'Apache-2.0',
@@ -324,7 +324,7 @@ export const ORGAN_OVERLAYS: Record<OrganOverlayId, OrganOverlay> = {
    */
   'schematic-eye': {
     id: 'schematic-eye',
-    label: 'Schematic eye',
+    label: 'چشم شماتیک',
     icon: '◉',
     url: './models/eye.glb',
     licence: 'Generated — no upstream licence',
@@ -454,7 +454,7 @@ export const ORGAN_OVERLAYS: Record<OrganOverlayId, OrganOverlay> = {
    */
   openear: {
     id: 'openear',
-    label: 'Ear (photographic)',
+    label: 'گوش (عکس‌نگاری)',
     icon: '◗',
     url: './models/openear-zeta.glb',
     licence: 'CC BY 4.0',

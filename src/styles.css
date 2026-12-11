@@ -1,54 +1,45 @@
 /**
- * Inter, self-hosted.
+ * Vazirmatn, self-hosted.
  *
- * This used to be an @import from the Google Fonts CDN, which fetched the font
- * from Google on every page load and therefore disclosed every visitor's IP
- * address to Google. A German court (LG München I, 3 O 17493/20) held that this
- * alone violates GDPR without consent. It was also the last external runtime
- * fetch in the app — the environment map is procedural specifically to avoid a
- * CDN dependency, so the font was the odd one out.
- *
- * Vendored as files rather than via `@fontsource/inter` on purpose: adding an npm
- * dependency here re-resolves the whole tree, and doing exactly that with
- * `@pmndrs/assets` previously broke the app (see docs/RESOURCES.md). Two files
- * and no dependency cannot do that.
- *
- * THE COMPLETE FONT, NOT A SUBSET, AND NO `unicode-range`.
- *
- * It was the Google latin subset (47 KB) with the matching `unicode-range`, which
- * is the conventional choice and was silently wrong here. A `unicode-range` does
- * not merely describe the file — it tells the browser which characters this face
- * may be used for, so every character outside it falls back to `system-ui`
- * WITHOUT any warning. Audited against the actual source: `→` and `≈` appear in
- * rendered strings and Inter contains both, yet they were being drawn by the
- * system font because they sit outside the latin range. Mixed typography that
- * nobody notices is exactly the failure mode a subset invites.
- *
- * `InterVariable.woff2` from the official Inter 4.1 release covers every glyph the
- * typeface has, so nothing can fall back except characters Inter genuinely lacks —
- * which is only the `⚠️` emoji and the geometric overlay icons (`◉`, `◗`). Those
- * SHOULD come from the system: self-hosting an emoji font is neither wanted nor
- * lawful under most emoji licences.
- *
- * The cost is 47 KB -> 344 KB. That is a rounding error against ~22 MB of geometry
- * per session, and it buys the guarantee that what is on screen is the font we
- * shipped. Weight is declared 100-900, the variable font's full axis, so a future
- * `font-bold` cannot silently get a synthesised weight either.
- *
- * Vendored as files rather than via `@fontsource/inter` on purpose: adding an npm
- * dependency here re-resolves the whole tree, and doing exactly that with
- * `@pmndrs/assets` previously broke the app (see docs/RESOURCES.md).
- *
- * Inter is SIL OFL 1.1. `OFL.txt` sits beside it — verified byte-identical to the
- * `LICENSE.txt` in the upstream release — because redistribution carries the
- * licence with it.
+ * The Smart Lab platform ships Vazirmatn locally, and the anatomy viewer uses
+ * the same family so Persian and Latin labels share one typeface. The files are
+ * SIL OFL 1.1, served from `public/fonts/`; there is no font CDN request at
+ * runtime.
  */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Vazirmatn';
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  src: url('../fonts/InterVariable.woff2') format('woff2');
+  src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+  src: url('../fonts/Vazirmatn-Black.woff2') format('woff2');
 }
 
 @tailwind base;
@@ -104,7 +95,7 @@ body,
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

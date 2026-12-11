@@ -164,7 +164,7 @@ table in `docs/HANDOVER.md`.
 | [three.js](https://threejs.org/) | MIT |
 | [@react-three/fiber](https://github.com/pmndrs/react-three-fiber) · [drei](https://github.com/pmndrs/drei) · [xr](https://github.com/pmndrs/xr) | MIT |
 | [React](https://react.dev/) · [Zustand](https://github.com/pmndrs/zustand) · [Vite](https://vite.dev/) · [Tailwind](https://tailwindcss.com/) · [Recharts](https://recharts.org/) | MIT |
-| [Inter](https://rsms.me/inter/) | SIL OFL 1.1 — self-hosted, no CDN |
+| [Vazirmatn](https://github.com/rastikerdar/vazirmatn) | SIL OFL 1.1 — self-hosted, no CDN |
 
 ### Citations
 
