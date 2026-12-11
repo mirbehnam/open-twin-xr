@@ -571,7 +571,7 @@ export const useTwin = create<TwinState>((set) => ({
   structureInspect: 'none',
   structureCounts: {},
   structureLabel: true,
-  bodyEnvelope: 'anny-adult-m',
+  bodyEnvelope: null,
   envelopeAvailability: null,
   annyParams: { ...ANNY_NEUTRAL },
   annyPose: { ...POSE_NEUTRAL },
