@@ -14,15 +14,15 @@ export function ViewerModeSwitch() {
   const mode = useTwin((state) => state.viewerMode)
   const setMode = useTwin((state) => state.setViewerMode)
   const options: { id: ViewerMode; label: string }[] = [
-    { id: 'viewer', label: 'Viewer' },
-    { id: 'interpretation', label: 'Interpretation' },
+    { id: 'viewer', label: 'نمایشگر' },
+    { id: 'interpretation', label: 'تفسیر' },
   ]
 
   return (
     <div
       role="group"
       className="flex gap-0.5 rounded-full border border-line bg-panel p-0.5 text-[11px] backdrop-blur-panel"
-      aria-label="Viewer mode"
+      aria-label="حالت نمایش"
     >
       {options.map((option) => (
         <button

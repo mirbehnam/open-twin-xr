@@ -80,10 +80,10 @@ export interface AnnyRig {
 
 /**
  * ⚠️ WRITTEN AS LITERAL URLS so `pruneUnshippedModels` can see them — the same
- * reason `ANNY_GRID_URLS` is. That plugin regex-scans source for `/models/…`,
+ * reason `ANNY_GRID_URLS` is. That plugin regex-scans source for `./models/…`,
  * and a template literal is invisible to it.
  */
-export const ANNY_RIG_URLS = ['/models/anny-grid.rig', '/models/anny-grid-rig.json'] as const
+export const ANNY_RIG_URLS = ['./models/anny-grid.rig', './models/anny-grid-rig.json'] as const
 
 /**
  * Thrown when the rig files are simply not installed — a normal state.
@@ -125,7 +125,7 @@ export function assertRigMatchesGrid(rig: AnnyRig, grid: AnnyGrid): void {
   }
 }
 
-export async function loadAnnyRig(base = '/models/anny-grid'): Promise<AnnyRig> {
+export async function loadAnnyRig(base = './models/anny-grid'): Promise<AnnyRig> {
   const [meta, buf] = await Promise.all([
     fetch(`${base}-rig.json`).then((r) => {
       if (r.status === 404) throw new RigNotInstalled('anny rig metadata not installed')

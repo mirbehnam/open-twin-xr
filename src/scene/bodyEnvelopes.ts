@@ -150,8 +150,8 @@ function anny(
    * RATHER THAN A STYLE CHOICE.
    *
    * `pruneUnshippedModels` in `vite.config.ts` decides which GLBs survive into
-   * `dist` by regex-scanning the registry SOURCE for `/models/<name>.glb`. A
-   * template literal — `` `/models/${id}.glb` `` — does not match that pattern,
+   * `dist` by regex-scanning the registry SOURCE for `./models/<name>.glb`. A
+   * template literal — `` `./models/${id}.glb` `` — does not match that pattern,
    * so every envelope was silently pruned from the production build and the whole
    * feature shipped as five "not installed" pills. The dev server was unaffected,
    * because it serves `public/` directly, so this was invisible locally.
@@ -197,7 +197,7 @@ function anny(
 export const BODY_ENVELOPES: Record<BodyEnvelopeId, BodyEnvelope> = {
   'anny-adult-f': anny(
     'anny-adult-f',
-    '/models/anny-adult-f.glb',
+    './models/anny-adult-f.glb',
     'Adult female',
     { gender: 1.0, age: 0.75 },
     1.765,
@@ -205,7 +205,7 @@ export const BODY_ENVELOPES: Record<BodyEnvelopeId, BodyEnvelope> = {
   ),
   'anny-adult-m': anny(
     'anny-adult-m',
-    '/models/anny-adult-m.glb',
+    './models/anny-adult-m.glb',
     'Adult male',
     { gender: 0.0, age: 0.75 },
     1.905,
@@ -213,7 +213,7 @@ export const BODY_ENVELOPES: Record<BodyEnvelopeId, BodyEnvelope> = {
   ),
   'anny-child': anny(
     'anny-child',
-    '/models/anny-child.glb',
+    './models/anny-child.glb',
     'Child',
     { gender: 0.5, age: 0.25 },
     1.227,
@@ -222,7 +222,7 @@ export const BODY_ENVELOPES: Record<BodyEnvelopeId, BodyEnvelope> = {
   ),
   'anny-elder': anny(
     'anny-elder',
-    '/models/anny-elder.glb',
+    './models/anny-elder.glb',
     'Elder',
     { gender: 0.5, age: 1.0 },
     1.812,
@@ -230,7 +230,7 @@ export const BODY_ENVELOPES: Record<BodyEnvelopeId, BodyEnvelope> = {
   ),
   'anny-pregnant': anny(
     'anny-pregnant',
-    '/models/anny-pregnant.glb',
+    './models/anny-pregnant.glb',
     'Pregnant',
     { gender: 1.0, age: 0.75 },
     1.766,

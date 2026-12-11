@@ -19,12 +19,12 @@ import {
  * the top of the track is the crown, the bottom is the floor.
  */
 const PRESETS: { label: string; y: number; d: number; title: string }[] = [
-  { label: 'Head', y: 1.58, d: 0.55, title: 'Skull and brain' },
-  { label: 'Chest', y: 1.25, d: 0.8, title: 'Heart, lungs, ribcage' },
-  { label: 'Abdomen', y: 0.98, d: 0.8, title: 'Liver, gut, kidneys' },
-  { label: 'Pelvis', y: 0.78, d: 0.7, title: 'Pelvis and hips' },
-  { label: 'Legs', y: 0.4, d: 1.1, title: 'Femur, knee, lower limb' },
-  { label: 'Whole', y: 0.88, d: 2.5, title: 'Whole body' },
+  { label: 'سر', y: 1.58, d: 0.55, title: 'جمجمه و مغز' },
+  { label: 'سینه', y: 1.25, d: 0.8, title: 'قلب، ریه و قفسه سینه' },
+  { label: 'شکم', y: 0.98, d: 0.8, title: 'کبد، روده و کلیه' },
+  { label: 'لگن', y: 0.78, d: 0.7, title: 'لگن و مفصل ران' },
+  { label: 'پاها', y: 0.4, d: 1.1, title: 'استخوان ران، زانو و اندام تحتانی' },
+  { label: 'کل بدن', y: 0.88, d: 2.5, title: 'تمام بدن' },
 ]
 
 /** Matches the canonical standing height every atlas is normalised to. */
@@ -40,7 +40,7 @@ export function FramingControls() {
     // used to sit in MaterialTuner existed only to clear this column.
     <div className="pointer-events-auto flex max-h-full flex-col items-stretch gap-1.5 rounded-2xl border border-line bg-surface px-1.5 py-2 shadow-sm backdrop-blur">
       <div className="text-center text-[9px] font-semibold uppercase tracking-[0.11em] text-muted/70">
-        View
+        نما
       </div>
       <div className="flex flex-col gap-0.5">
         {PRESETS.map((p) => {
@@ -71,7 +71,7 @@ export function FramingControls() {
         {/* A range input rotated to run bottom-to-top, so dragging up moves the
             view up the body rather than inverting the mental model. */}
         <input
-          aria-label="Body height focus"
+          aria-label="تمرکز ارتفاع بدن"
           type="range"
           min={0}
           max={Math.round(MAX_Y * 100)}
@@ -171,10 +171,10 @@ function CameraButtons() {
           if (cam) cam.reset()
           else setFocusY(RESET_FRAMING.y, RESET_FRAMING.distance)
         }}
-        title="Reset the framing to the whole body (0)"
+        title="بازنشانی نما به کل بدن (0)"
         className="rounded-lg px-1 py-1 text-[10px] leading-none text-muted transition hover:bg-raised/60 hover:text-ink"
       >
-        Reset
+        بازنشانی
       </button>
     </div>
   )

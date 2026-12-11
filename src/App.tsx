@@ -6,7 +6,6 @@ import { XREnterButton } from './ui/XREnterButton'
 import { AtlasAttribution } from './ui/AttributionBar'
 import { StructurePanel } from './ui/StructurePanel'
 import { SceneDock } from './ui/SceneDock'
-import { OsfLogo } from './ui/OsfLogo'
 import { CanvasKeyboardShell } from './ui/CanvasKeyboardShell'
 import { SelectedStructureCard } from './ui/SelectedStructureCard'
 import { ParametricPanel } from './ui/ParametricPanel'
@@ -95,44 +94,12 @@ export default function App() {
         lockup says so before the product name does. The logo carries its own
         licence note; see `OsfLogo.tsx`, it is a trade mark and not MIT.
       */}
-      <header className="flex shrink-0 items-center justify-between gap-4 px-6 pt-5 pb-3">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <OsfLogo
-            variant={theme === 'dark' ? 'negative' : 'positive'}
-            className="h-12 w-auto shrink-0"
-          />
-          {/* Deliberately shorter than the logo: a rule matching its full height reads
-              as a box around the mark rather than a separator beside it. */}
-          <div className="h-10 w-px shrink-0 bg-line" aria-hidden="true" />
-          <div className="min-w-0">
-            {/* The page had no <h1> at all, so a screen reader's heading list —
-                one of the two ways anybody navigates an unfamiliar page — was
-                empty. It is the product name because that is what the page is
-                about; the visual weight is unchanged. */}
-            <h1 className="truncate text-lg font-semibold leading-tight">Open Twin XR</h1>
+      <header className="flex shrink-0 items-center justify-between gap-3 px-3 pt-3 pb-2 lg:px-6 lg:pt-5 lg:pb-3">
+        <div className="flex min-w-0 items-center gap-3.5" dir="rtl">
+          <div className="min-w-0 text-right">
+            <h1 className="truncate text-lg font-semibold leading-tight">آناتومی بدن</h1>
             <div className="truncate text-[11px] text-muted">
-              Open-source human body viewer &middot; built on{' '}
-              {/*
-                Linked so the claim is checkable, which is the same reason every atlas
-                in the credits panel carries its source. `immersiveweb.dev` is the
-                Immersive Web Working Group's own site — the people who write the
-                standard, introducing it to someone who has just met the word. MDN was
-                here first and documents the API for developers; the W3C specification
-                is normative and answers a question a visitor did not ask.
-
-                `rel="noreferrer"` covers `noopener` too in every browser that supports
-                it, but both are named because the pairing is the habit worth keeping —
-                a bare `target="_blank"` hands the opened page a live `window.opener`.
-              */}
-              <a
-                href="https://immersiveweb.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="WebXR — the open standard this viewer uses for headset and controller support"
-                className="underline decoration-dotted underline-offset-2 transition hover:text-ink"
-              >
-                WebXR
-              </a>
+              نمایشگر سه‌بعدی بدن انسان &middot; آزمایشگاه هوشمند
             </div>
           </div>
         </div>
@@ -140,8 +107,8 @@ export default function App() {
       </header>
 
       {/* The body gets the room. Everything beside it is a control for it. */}
-      <main className="grid flex-1 min-h-0 grid-cols-[minmax(0,1fr)_300px] gap-5 px-6 pb-6">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-panel">
+      <main className="grid flex-1 min-h-0 grid-cols-1 gap-3 px-3 pb-3 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-5 lg:px-6 lg:pb-6">
+        <div className="relative min-h-[52vh] overflow-hidden rounded-3xl border border-line bg-panel lg:min-h-0">
           {/* The 3D view is wrapped rather than bare so it can be focused and
               driven from the keyboard — see `CanvasKeyboardShell`, and note the
               warning there that this makes the view OPERABLE without making it
@@ -159,7 +126,7 @@ export default function App() {
           <SceneDock />
         </div>
 
-        <div className="flex flex-col gap-5 overflow-y-auto">
+        <div className="flex max-h-[42vh] flex-col gap-3 overflow-y-auto lg:max-h-none">
           <ViewerModeSwitch />
           {/* The anatomy controls have nothing to control in the parametric
               mode — there are no systems, layers or structures — so the shape

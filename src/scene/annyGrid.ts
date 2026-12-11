@@ -107,17 +107,17 @@ export const ANNY_AXIS_INFO: Record<AnnyAxis, { label: string; ends: [string, st
  * ⚠️ WRITTEN AS LITERAL URLS so `pruneUnshippedModels` can see them.
  *
  * That plugin decides what survives into `dist` by regex-scanning registry
- * source for `/models/<name>`. A template literal is invisible to it — which is
+ * source for `./models/<name>`. A template literal is invisible to it — which is
  * exactly how the five body envelopes were pruned once already — so these two
  * are spelled out rather than built from `base`.
  */
 export const ANNY_GRID_URLS = [
-  '/models/anny-grid.bin',
-  '/models/anny-grid.idx',
-  '/models/anny-grid.json',
+  './models/anny-grid.bin',
+  './models/anny-grid.idx',
+  './models/anny-grid.json',
 ] as const
 
-export async function loadAnnyGrid(base = '/models/anny-grid'): Promise<AnnyGrid> {
+export async function loadAnnyGrid(base = './models/anny-grid'): Promise<AnnyGrid> {
   const [meta, buf, idxBuf] = await Promise.all([
     fetch(`${base}.json`).then((r) => {
       if (!r.ok) throw new Error(`anny grid metadata: HTTP ${r.status}`)

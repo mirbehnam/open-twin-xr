@@ -37,20 +37,20 @@ export const POSED_ENVELOPE_URLS: Record<
   Partial<Record<BodyEnvelopeId, string>>
 > = {
   'bodyparts3d': {
-    'anny-adult-f': '/models/anny-adult-f.pose-bodyparts3d.glb',
-    'anny-adult-m': '/models/anny-adult-m.pose-bodyparts3d.glb',
+    'anny-adult-f': './models/anny-adult-f.pose-bodyparts3d.glb',
+    'anny-adult-m': './models/anny-adult-m.pose-bodyparts3d.glb',
   },
   'hra': {
-    'anny-adult-f': '/models/anny-adult-f.pose-hra.glb',
-    'anny-adult-m': '/models/anny-adult-m.pose-hra.glb',
+    'anny-adult-f': './models/anny-adult-f.pose-hra.glb',
+    'anny-adult-m': './models/anny-adult-m.pose-hra.glb',
   },
   'hra-m': {
-    'anny-adult-f': '/models/anny-adult-f.pose-hra-m.glb',
-    'anny-adult-m': '/models/anny-adult-m.pose-hra-m.glb',
+    'anny-adult-f': './models/anny-adult-f.pose-hra-m.glb',
+    'anny-adult-m': './models/anny-adult-m.pose-hra-m.glb',
   },
   'htb-ct-f': {
-    'anny-adult-f': '/models/anny-adult-f.pose-htb-ct-f.glb',
-    'anny-adult-m': '/models/anny-adult-m.pose-htb-ct-f.glb',
+    'anny-adult-f': './models/anny-adult-f.pose-htb-ct-f.glb',
+    'anny-adult-m': './models/anny-adult-m.pose-htb-ct-f.glb',
   },
 }
 

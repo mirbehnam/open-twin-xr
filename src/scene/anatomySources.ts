@@ -271,7 +271,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
   hra: {
     id: 'hra',
     label: 'HuBMAP HRA',
-    url: '/models/hra.ao.glb',
+    url: './models/hra.ao.glb',
     licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     attribution:
@@ -319,7 +319,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
   'hra-m': {
     id: 'hra-m',
     label: 'HuBMAP HRA',
-    url: '/models/hra-m.ao.glb',
+    url: './models/hra-m.ao.glb',
     licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     attribution:
@@ -390,7 +390,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
   bodyparts3d: {
     id: 'bodyparts3d',
     label: 'BodyParts3D',
-    url: '/models/bodyparts3d.ao.glb',
+    url: './models/bodyparts3d.ao.glb',
     licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     attribution:
@@ -445,7 +445,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
     // BodyParts3D. Without it AtlasBody renders this atlas unoccluded — see the
     // `vertexColors` note there, which must follow the geometry rather than be
     // assumed on.
-    url: '/models/z-anatomy.ao.glb',
+    url: './models/z-anatomy.ao.glb',
     licence: 'CC-BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     // Both credits are required by the source licence, verbatim, and neither is
@@ -579,7 +579,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
   'z-anatomy-regions': {
     id: 'z-anatomy-regions',
     label: 'Body regions',
-    url: '/models/z-anatomy-regions.ao.glb',
+    url: './models/z-anatomy-regions.ao.glb',
     licence: 'CC-BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     attribution:
@@ -630,7 +630,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
   'htb-ct-f': {
     id: 'htb-ct-f',
     label: 'CT (female)',
-    url: '/models/htb-ct-003.glb',
+    url: './models/htb-ct-003.glb',
     licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     attribution:
@@ -705,7 +705,7 @@ export const ANATOMY_SOURCES: Record<AnatomySourceId, AnatomySource> = {
   'ct-atlas-f': {
     id: 'ct-atlas-f',
     label: 'CT atlas',
-    url: '/models/ct-atlas-f.glb',
+    url: './models/ct-atlas-f.glb',
     licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
     attribution:

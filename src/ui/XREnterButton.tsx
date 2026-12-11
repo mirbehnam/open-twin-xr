@@ -79,13 +79,13 @@ export function XREnterButton() {
       onClick={() => xrStore.enterVR()}
       title={supported ? 'Enter VR' : reason}
       className={
-        'rounded-full px-4 py-2 text-sm font-medium shadow-sm transition ' +
+        'hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-medium shadow-sm transition ' +
         (supported
           ? 'bg-[#4f9c84] text-white hover:bg-[#438a74]'
           : 'bg-surface text-muted cursor-not-allowed')
       }
     >
-      {supported ? 'View twin in VR' : 'VR not available here'}
+      {supported ? 'نمایش در واقعیت مجازی' : 'واقعیت مجازی در دسترس نیست'}
     </button>
   )
 }

@@ -189,6 +189,7 @@ function pruneUnshippedModels(): Plugin {
 const IWER_STUB = join(__dirname, 'scripts', 'stubs', 'iwer-empty.ts')
 
 export default defineConfig(({ command }) => ({
+  base: './',
   plugins: [react(), pruneUnshippedModels()],
   resolve:
     command === 'build'

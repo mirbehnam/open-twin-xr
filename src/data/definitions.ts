@@ -36,7 +36,7 @@ interface DefinitionFile {
   definitions?: Record<string, Definition>
 }
 
-const URL = '/data/definitions.json'
+const URL = './data/definitions.json'
 
 /**
  * One in-flight fetch, one resolved answer, for the life of the page.

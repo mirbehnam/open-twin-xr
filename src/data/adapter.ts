@@ -54,7 +54,7 @@
  */
 import type { Provenance, SystemId, TwinMetrics } from './schema'
 
-const SCORED_TWIN_URL = '/data/sample-twin.json'
+const SCORED_TWIN_URL = './data/sample-twin.json'
 
 /**
  * Minimal structural view of what the connectors emit. Intentionally loose:

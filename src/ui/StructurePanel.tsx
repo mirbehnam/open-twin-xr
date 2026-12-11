@@ -15,12 +15,12 @@ import { useTwin, type AnatomyLayer } from '../store'
  * the presentation groups them: Organs, Muscles, Skeleton.
  */
 const LAYER_GROUPS: { label: string; layers: AnatomyLayer[]; title: string }[] = [
-  { label: 'Organs', layers: ['organ'], title: 'Viscera — heart, lungs, gut, brain' },
-  { label: 'Muscles', layers: ['muscle'], title: 'Skeletal muscle' },
+  { label: 'اندام‌ها', layers: ['organ'], title: 'احشا — قلب، ریه، روده، مغز' },
+  { label: 'ماهیچه‌ها', layers: ['muscle'], title: 'ماهیچه اسکلتی' },
   {
-    label: 'Skeleton',
+    label: 'استخوان‌ها',
     layers: ['bone', 'connective'],
-    title: 'Bone, cartilage and ligament',
+    title: 'استخوان، غضروف و رباط',
   },
 ]
 
@@ -45,9 +45,9 @@ const LAYER_GROUPS: { label: string; layers: AnatomyLayer[]; title: string }[] =
  * asked for.
  */
 const SUB_ROWS: { label: string; layers: AnatomyLayer[]; title: string }[] = [
-  { label: 'Skeleton', layers: ['bone', 'connective'], title: 'Bone, cartilage and ligament' },
-  { label: 'Muscles', layers: ['muscle'], title: 'Skeletal muscle' },
-  { label: 'Organs', layers: ['organ'], title: 'Organs within this system' },
+  { label: 'استخوان‌ها', layers: ['bone', 'connective'], title: 'استخوان، غضروف و رباط' },
+  { label: 'ماهیچه‌ها', layers: ['muscle'], title: 'ماهیچه اسکلتی' },
+  { label: 'اندام‌ها', layers: ['organ'], title: 'اندام‌های این دستگاه' },
 ]
 
 /**
@@ -95,12 +95,12 @@ export function StructurePanel() {
   return (
     <div className="flex flex-col gap-3 rounded-3xl border border-line bg-panel p-4 backdrop-blur-panel">
       <div className="flex items-baseline justify-between">
-        <h3 className="text-sm font-semibold text-ink">Anatomy</h3>
+        <h3 className="text-sm font-semibold text-ink">آناتومی</h3>
         <button
           onClick={() => setAllSystems(!allVisible, allIds)}
           className="text-[11px] text-muted transition hover:text-ink"
         >
-          {allVisible ? 'hide all' : 'show all'}
+          {allVisible ? 'پنهان کردن همه' : 'نمایش همه'}
         </button>
       </div>
 
@@ -135,7 +135,7 @@ export function StructurePanel() {
 
           Deliberately NOT a live region — see the one below. */}
       <div className="min-h-[18px] text-[11px] leading-tight text-ink/70">
-        {hovered ?? <span className="text-muted">Hover a structure to identify it</span>}
+        {hovered ?? <span className="text-muted">روی یک اندام نگه دارید تا نام آن نمایش داده شود</span>}
       </div>
 
       {/*
@@ -294,7 +294,7 @@ export function StructurePanel() {
       </div>
 
       <div className="border-t border-line pt-3">
-        <div className="mb-1.5 text-[10px] uppercase tracking-wide text-muted">Layers</div>
+        <div className="mb-1.5 text-[10px] uppercase tracking-wide text-muted">لایه‌ها</div>
         <div className="flex flex-wrap gap-1">
           {LAYER_GROUPS.map((g) => {
             // A group is "on" while ANY member is visible, so the first click
@@ -331,14 +331,14 @@ export function StructurePanel() {
       <div className="border-t border-line pt-3">
         <div className="mb-1 flex items-baseline justify-between">
           <label htmlFor="explode" className="text-[10px] uppercase tracking-wide text-muted">
-            Explode
+            نمای بازشده
           </label>
           {explode > 0 ? (
             <button
               onClick={() => setExplode(0)}
               className="text-[10px] text-muted transition hover:text-ink"
             >
-              reassemble
+              بازچیدن
             </button>
           ) : (
             <span className="text-[11px] tabular-nums text-muted">0%</span>
@@ -365,7 +365,7 @@ export function StructurePanel() {
       <div className="border-t border-line pt-3">
         <div className="mb-1 flex items-baseline justify-between">
           <label htmlFor="xray" className="text-[10px] uppercase tracking-wide text-muted">
-            X-ray
+            پرتو ایکس
           </label>
           <span className="text-[11px] tabular-nums text-muted">{Math.round(xray * 100)}%</span>
         </div>
@@ -397,7 +397,7 @@ export function StructurePanel() {
                 : 'bg-track text-muted/70 hover:text-ink')
             }
           >
-            smooth gut (no grain)
+            نمای شفاف روده
           </button>
         )}
       </div>
@@ -405,7 +405,7 @@ export function StructurePanel() {
       <div className="border-t border-line pt-3">
         <div className="mb-1 flex items-baseline justify-between">
           <label htmlFor="hull" className="text-[10px] uppercase tracking-wide text-muted">
-            Body hull
+            پوسته بدن
           </label>
           <span className="text-[11px] tabular-nums text-muted">
             {Math.round(hullOpacity * 100)}%

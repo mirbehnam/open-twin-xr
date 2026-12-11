@@ -70,7 +70,7 @@ export function SceneDock() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls={DOCK_BODY_ID}
-            title={open ? 'Hide the controls' : 'Show the controls'}
+            title={open ? 'بستن کنترل‌ها' : 'نمایش کنترل‌ها'}
             className="ml-auto rounded-md px-1.5 py-0.5 text-[13px] leading-none text-muted transition hover:bg-raised/60 hover:text-ink"
           >
             {/* Points the way the panel will move: ‹ folds it away, › brings it back. */}
@@ -88,7 +88,7 @@ export function SceneDock() {
               inert-control problem the envelope row had directly below.
             */}
             {viewerMode === 'viewer' && !parametric && (
-              <DockGroup label="Overlays">
+              <DockGroup label="افزودنی‌ها">
                 <OrganOverlayRow />
               </DockGroup>
             )}
@@ -106,16 +106,16 @@ export function SceneDock() {
               the body rather than wrapping one.
             */}
             {viewerMode === 'viewer' && !parametric && (
-              <DockGroup label="Envelope">
+              <DockGroup label="پوست بدن">
                 <EnvelopeControls />
               </DockGroup>
             )}
             {viewerMode === 'viewer' && (
               <>
-                <DockGroup label="Inspect">
+                <DockGroup label="بررسی">
                   <InspectControls />
                 </DockGroup>
-                <DockGroup label="Look">
+                <DockGroup label="نمایش">
                   <LookControls />
                 </DockGroup>
               </>

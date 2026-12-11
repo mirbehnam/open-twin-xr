@@ -175,7 +175,7 @@ export function AtlasControls() {
   // verified at 1280 px, where no pair overlaps either way.
   return (
     <>
-      <DockGroup label="Atlas" divided={false}>
+      <DockGroup label="منبع آناتومی" divided={false}>
         <div className="flex flex-wrap gap-0.5">
           {modes.map((m) => {
             const missing = missingFor(m.value)
@@ -218,7 +218,7 @@ export function AtlasControls() {
         would be worse than offering none: it would imply the atlas had honoured the
         request.
       */}
-      <DockGroup label="Donor">
+      <DockGroup label="بدن مرجع">
         {/*
           ⚠️ THE PARAMETRIC BODY HAS NO DONOR, and this row said "single donor"
           for it — the one claim about that mode the project is most careful to
@@ -495,7 +495,7 @@ export function AtlasAttribution() {
   if (sources.length === 0 && overlaysOn.length === 0) {
     return (
       <div className="rounded-3xl border border-line bg-panel p-4 text-[11px] leading-relaxed text-muted backdrop-blur-panel">
-        <h3 className="mb-2 text-sm font-semibold text-ink">Anatomy credits</h3>
+        <h3 className="mb-2 text-sm font-semibold text-ink">اعتبار منابع آناتومی</h3>
         <p>
           No atlas installed for this selection, so the body is drawn from{' '}
           <strong>procedural placeholder</strong> geometry generated in-app. Nothing here requires
@@ -516,7 +516,7 @@ export function AtlasAttribution() {
 
   return (
     <div className="rounded-3xl border border-line bg-panel p-4 text-[11px] leading-relaxed text-muted backdrop-blur-panel">
-      <h3 className="mb-2 text-sm font-semibold text-ink">Anatomy credits</h3>
+      <h3 className="mb-2 text-sm font-semibold text-ink">اعتبار منابع آناتومی</h3>
 
       <div className="flex flex-col gap-2">
         {sources.map((s) => (

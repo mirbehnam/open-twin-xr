@@ -25,6 +25,23 @@ the framing column, and the required attribution beside it](docs/preview.png)
 > The bundled sample is **fictional** and must never be presented as anyone's
 > measured health.
 
+## Smart Lab fork
+
+The `smartlab-version` branch adapts this viewer for the Persian **Smart Lab**
+learning platform:
+
+- Persian product title and a mobile-friendly, RTL header.
+- Relative asset paths so the build can be embedded under
+  `/labs/anatomy/` instead of only at the site root.
+- The bundled HRA male atlas is the default source; the model is loaded locally
+  and the application makes no network requests at runtime.
+- The canvas and controls stack on phones, while the WebXR entry stays hidden
+  where it cannot work.
+- The anatomy credit panel is retained because the HRA atlas is CC BY 4.0.
+
+Build with `npm run build` and copy `dist/` to the platform's
+`public/labs/anatomy/` directory.
+
 ## Quick start
 
 ```bash
