@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { scoreToColor, NO_DATA_SWATCH_CSS } from '../scene/metricColor'
 import { anatomicalColor } from '../scene/anatomyPalette'
 import { useTwin, type AnatomyLayer } from '../store'
@@ -77,7 +78,7 @@ const SUB_ROWS: { label: string; layers: AnatomyLayer[]; title: string }[] = [
  * one structure whose opacity has to be continuously adjustable rather than a
  * toggle. Fully opaque shows the body surface; near-zero lets the anatomy read.
  */
-export function StructurePanel() {
+export function StructurePanel({ footer }: { footer?: ReactNode }) {
   const data = useTwin((s) => s.data)
   const hiddenSystems = useTwin((s) => s.hiddenSystems)
   const hiddenLayers = useTwin((s) => s.hiddenLayers)
@@ -178,12 +179,12 @@ export function StructurePanel() {
       */}
       <div role="status" aria-live="polite" className="sr-only">
         {selectedStructure
-          ? `Selected: ${selectedStructure.entry.name}${
-              selectedStructure.entry.side ? `, ${selectedStructure.entry.side}` : ''
-            }${selectedStructure.entry.system ? `, ${selectedStructure.entry.system} system` : ''}`
+          ? `انتخاب‌شده: ${selectedStructure.entry.name}${
+              selectedStructure.entry.side ? `، ${selectedStructure.entry.side}` : ''
+            }${selectedStructure.entry.system ? `، دستگاه ${selectedStructure.entry.system}` : ''}`
           : selected
-            ? `Selected: ${systems.find((s) => s.id === selected)?.name ?? selected}${
-                selectedLayer ? `, ${selectedLayer}` : ''
+            ? `انتخاب‌شده: ${systems.find((s) => s.id === selected)?.name ?? selected}${
+                selectedLayer ? `، ${selectedLayer}` : ''
               }`
             : ''}
       </div>
@@ -435,6 +436,7 @@ export function StructurePanel() {
           className="w-full accent-[#4f9c84]"
         />
       </div>
+      {footer}
     </div>
   )
 }

@@ -33,39 +33,42 @@ import { ORGAN_OVERLAYS, type OrganOverlay } from '../scene/organOverlays'
 const OTHER_RESOURCES = [
   {
     name: 'Inter',
-    what: 'The interface typeface, self-hosted as one variable WOFF2.',
+    what: 'قلم رابط کاربری، به‌صورت یک فایل WOFF2 متغیر و میزبانی‌شده در همین پروژه.',
     licence: 'SIL Open Font License 1.1',
     licenceUrl: 'https://openfontlicense.org/',
     note:
-      'Self-hosted rather than loaded from Google Fonts, which was the app’s only external ' +
-      'runtime request and a GDPR exposure with German case law behind it.',
+      'به‌جای دریافت از Google Fonts، محلی میزبانی می‌شود؛ همان درخواست بیرونیِ زمان اجرا ' +
+      'و ریسک حریم خصوصی که کنار گذاشته شد.',
   },
   {
     name: 'glTF-Transform, meshoptimizer, xatlas',
-    what: 'The asset pipeline: welding, decimation, compression and UV unwrapping.',
+    what: 'خط تولید دارایی‌ها: جوش‌دادن، ساده‌سازی، فشرده‌سازی و بازکردن UV.',
     licence: 'MIT',
     licenceUrl: 'https://opensource.org/license/mit',
     note:
-      'Build-time only — none of it ships to the browser. The atlases arrive as ' +
-      'meshopt-compressed GLBs, which three.js decodes natively.',
+      'فقط هنگام ساخت — هیچ‌کدام به مرورگر ارسال نمی‌شود. مدل‌ها به‌صورت GLB فشرده‌شده با ' +
+      'meshopt می‌رسند که three.js خودش باز می‌کند.',
   },
   {
     name: 'three.js, React, React Three Fiber',
-    what: 'Rendering and UI.',
+    what: 'رندر و رابط کاربری.',
     licence: 'MIT',
     licenceUrl: 'https://opensource.org/license/mit',
-    note: 'WebXR comes through @react-three/xr, which is why the viewer runs in a headset.',
+    note: 'WebXR از طریق @react-three/xr می‌آید و به همین دلیل نمایشگر در هدست هم اجرا می‌شود.',
   },
   {
     name: 'This viewer',
-    what: 'The code in this repository.',
+    what: 'کد همین مخزن.',
     licence: 'MIT',
     licenceUrl: 'https://opensource.org/license/mit',
     note:
-      'The CODE is MIT. The anatomy assets are NOT — each keeps its own licence, which is why ' +
-      'they are separate files and are never merged into one GLB.',
+      'کد MIT است، اما دارایی‌های آناتومی نه — هر کدام مجوز خودش را دارد و به همین دلیل ' +
+      'فایل‌ها جدا می‌مانند و هرگز در یک GLB ادغام نمی‌شوند.',
   },
 ] as const
+
+/** Donor sex, as the registry stores it, in Persian. */
+const SEX_FA: Record<string, string> = { male: 'مرد', female: 'زن' }
 
 /** Bytes as MB or GB, decimal, matching what the build tools print. */
 function size(bytes: number): string {
@@ -126,7 +129,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function SourceDataLine({ data }: { data?: SourceData }) {
   if (!data) return null
   return (
-    <Field label="built from">
+    <Field label="ساخته‌شده از">
       {/* The number is shown only when it exists. See `SourceData` for why an
           absent figure is left absent rather than filled with the output size. */}
       {data.bytes !== undefined && <strong className="text-ink/70">{size(data.bytes)}</strong>}
@@ -137,8 +140,8 @@ function SourceDataLine({ data }: { data?: SourceData }) {
 }
 
 function Shipped({ bytes }: { bytes: number | null | undefined }) {
-  if (bytes === undefined) return <span className="text-ink/40">measuring…</span>
-  if (bytes === null) return <span className="text-ink/50">not installed on this server</span>
+  if (bytes === undefined) return <span className="text-ink/40">در حال اندازه‌گیری…</span>
+  if (bytes === null) return <span className="text-ink/50">روی این سرور نصب نیست</span>
   return <strong className="text-ink/70">{size(bytes)}</strong>
 }
 
@@ -178,12 +181,12 @@ function ModelCard({
       </div>
       <p className="mt-0.5 text-ink/45">{subtitle}</p>
       <div className="mt-2 space-y-1">
-        <Field label="donor">{donor}</Field>
+        <Field label="اهداکننده">{donor}</Field>
         <SourceDataLine data={sourceData} />
-        <Field label="ships as">
+        <Field label="حجم ارسالی">
           <Shipped bytes={shipped} />
         </Field>
-        <Field label="credit">
+        <Field label="اعتبار">
           <span className="text-ink/55">{attribution}</span>
         </Field>
       </div>
@@ -283,9 +286,9 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
       <div className="max-h-[86vh] w-[min(760px,92vw)] overflow-y-auto rounded-3xl border border-line bg-panel p-5 text-[11px] leading-relaxed shadow-[0_24px_64px_rgba(0,0,0,0.28)]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-ink">Models and sources</h3>
+            <h3 className="text-sm font-semibold text-ink">مدل‌ها و منابع</h3>
             <p className="mt-0.5 text-ink/45">
-              Everything this viewer is built from, and what each piece came from.
+              همهٔ چیزهایی که این نمایشگر از آن‌ها ساخته شده و منشأ هر بخش.
             </p>
           </div>
           <button
@@ -293,62 +296,60 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
             onClick={onClose}
             className="shrink-0 rounded-full border border-line px-2.5 py-1 text-muted transition hover:text-ink"
           >
-            Close
+            بستن
           </button>
         </div>
 
         {/* THE APPROACH. Four things a viewer cannot infer from the geometry. */}
         <section className="mt-4 space-y-2 rounded-2xl border border-line bg-surface p-3">
-          <h4 className="text-[13px] font-semibold text-ink">How this is put together</h4>
+          <h4 className="text-[13px] font-semibold text-ink">این نمایشگر چگونه ساخته شده است</h4>
           <p>
-            <strong>Every body here is a real person, and they are not the same person.</strong>{' '}
-            Nothing is sculpted or illustrated. Each atlas is one donor — a cryosectioned cadaver, a
-            voxel phantom, a CT subject — so switching atlas swaps whose anatomy you are looking at,
-            and with it their sex, proportions and the resolution they were captured at. Where a
-            body is assembled from more than one source, the credits name which system came from
-            whom.
+            <strong>هر بدنی اینجا یک انسان واقعی است و این بدن‌ها یک نفر نیستند.</strong>{' '}
+            هیچ‌چیز مجسمه‌سازی یا نقاشی نشده است. هر مدل یک اهداکنندهٔ واقعی است — جسد برش‌خورده،
+            فانتوم وکسل یا سوژهٔ سی‌تی — پس تغییر مدل یعنی تغییر کسی که آناتومی‌اش را می‌بینید،
+            همراه با جنسیت، تناسب و دقت تصویربرداری او. جایی که بدن از چند منبع ساخته شده،
+            اعتبارنامه می‌گوید هر دستگاه از چه کسی آمده است.
           </p>
           <p>
-            <strong>The assets are rebuilt here, never redistributed as they arrived.</strong>{' '}
-            Published atlases are downloaded, welded, decimated, and given per-vertex ambient
-            occlusion and a structure id, which is what lets a browser draw a 3 M-triangle body and
-            still name the structure under your cursor. The figures below are that reduction:
-            hundreds of megabytes of source geometry in, a handful out. None of it is committed to
-            the repository — it is all rebuildable from the scripts.
+            <strong>دارایی‌ها اینجا بازسازی می‌شوند و هرگز به شکل اولیه بازتوزیع نمی‌شوند.</strong>{' '}
+            مدل‌های منتشرشده دانلود، جوش‌داده و ساده‌سازی می‌شوند و برای هر رأس، انسداد محیطی و
+            شناسهٔ ساختار می‌گیرند؛ همین است که به مرورگر اجازه می‌دهد بدنی با میلیون‌ها مثلث را
+            رسم کند و هنوز نام ساختار زیر مکان‌نما را بگوید. اعداد پایین همین کاهش را نشان
+            می‌دهند: صدها مگابایت هندسهٔ خام وارد و چند فایل کوچک خارج می‌شود. هیچ‌کدام در مخزن
+            ذخیره نمی‌شود و همه از روی اسکریپت‌ها دوباره ساخته می‌شوند.
           </p>
           <p>
-            <strong>The code is MIT; the anatomy is not.</strong> Each atlas keeps its own licence,
-            which is why they stay separate files and are never merged into one model — merging a
-            share-alike atlas into a permissive one would impose share-alike on both. Attribution is
-            rendered because these licences require it, not as a courtesy, and where a component
-            inside an atlas belongs to someone else it is credited separately on its own terms.
+            <strong>کد MIT است، اما آناتومی نه.</strong> هر مدل مجوز خودش را دارد و به همین دلیل
+            فایل‌ها جدا می‌مانند و هرگز در یک مدل ادغام نمی‌شوند — ادغام یک مدل share-alike در
+            مدلی آزادتر، شرط share-alike را به هر دو تحمیل می‌کند. اعتبارنامه نمایش داده می‌شود
+            چون مجوزها آن را الزامی می‌کنند، نه از سر لطف؛ و اگر بخشی از یک مدل متعلق به شخص
+            دیگری باشد، جداگانه و با شرایط خودش ذکر می‌شود.
           </p>
           <p>
-            <strong>Where something is not known, it says so.</strong> A structure with no data is
-            drawn as "no data" rather than as a zero. A surface with no colour source is left neutral
-            grey rather than given a plausible colour. An organ overlay is a second person's organ
-            inside the first person's body and is shown at its own measured size rather than scaled
-            to fit. These are not omissions to be tidied up later — stating them is the point.
+            <strong>جایی که چیزی معلوم نیست، همان‌جا گفته می‌شود.</strong> ساختاری که داده ندارد
+            با «بدون داده» نمایش داده می‌شود، نه با صفر. سطحی که منبع رنگ ندارد خاکستری خنثی
+            می‌ماند، نه با رنگی حدسی. افزودنی اندام، اندام انسان دومی داخل بدن انسان اول است و با
+            اندازهٔ واقعی خودش نشان داده می‌شود، نه مقیاس‌شده تا جا بیفتد. این‌ها چیزهایی نیستند
+            که بعداً مرتب شوند؛ گفتنشان خودِ هدف است.
           </p>
         </section>
 
         <p className="mt-3 text-ink/50">
-          {atlases.length + overlays.length} models registered, {installed} installed on this
-          server — {size(shippedTotal)} shipped, built from at least {size(sourceTotal)} of source
-          data.
+          {atlases.length + overlays.length} مدل ثبت شده، {installed} مدل روی این سرور نصب است —
+          {' '}{size(shippedTotal)} ارسال‌شده، ساخته‌شده از دست‌کم {size(sourceTotal)} دادهٔ خام.
         </p>
 
-        <h4 className="mt-4 text-[13px] font-semibold text-ink">Bodies</h4>
+        <h4 className="mt-4 text-[13px] font-semibold text-ink">بدن‌ها</h4>
         <p className="mt-0.5 text-ink/45">
-          Whole-body atlases. One of these is the body; the switcher picks which.
+          مدل‌های کامل بدن. یکی از این‌ها بدنهٔ اصلی است و انتخابگر آن را تعیین می‌کند.
         </p>
         <ul className="mt-2 space-y-2">
           {atlases.map((a) => (
             <ModelCard
               key={a.id}
               title={titleOf(a)}
-              subtitle={`${a.donor.sex} · structures addressed by ${a.termSystem} · ${
-                a.registration?.realScale ? 'real scale, not resized' : 'scaled to 1.7 m'
+              subtitle={`${SEX_FA[a.donor.sex] ?? a.donor.sex} · ساختارها با ${a.termSystem} · ${
+                a.registration?.realScale ? 'مقیاس واقعی، بدون تغییر اندازه' : 'مقیاس‌شده به ۱٫۷ متر'
               }`}
               licence={a.licence}
               licenceUrl={a.licenceUrl}
@@ -361,25 +362,25 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
                   {a.citation && <p className="mt-1 text-ink/40">{a.citation}</p>}
                   {a.shareAlike && (
                     <p className="mt-1 text-[#8a6d3b]">
-                      Share-alike: a modified version of this asset must carry the same licence.
+                      share-alike: نسخهٔ تغییریافتهٔ این دارایی باید همین مجوز را داشته باشد.
                     </p>
                   )}
                   {a.components?.length ? (
                     <div className="mt-1 border-l-2 border-line pl-2 text-ink/45">
-                      Includes, on other terms:
+                      شامل مواردی با شرایط دیگر:
                       {a.components.map((c) => (
                         <span key={c.title} className="mt-0.5 block">
                           {c.title} — {c.holder} — {c.licence}
                           {c.needsPermission && (
-                            <strong className="text-[#8a6d3b]"> (no grant given)</strong>
+                            <strong className="text-[#8a6d3b]"> (اجازه‌ای داده نشده)</strong>
                           )}
                           {c.derivedFrom && (
                             <span className="block pl-2 text-ink/35">↳ {c.derivedFrom}</span>
                           )}
                           {c.noAI && (
                             <span className="block pl-2 text-ink/35">
-                              marked NoAI by its creator — rendered here, never used as training
-                              data or as input to a generative model
+                              سازنده آن را NoAI علامت زده است — فقط نمایش داده می‌شود و هرگز
+                              دادهٔ آموزش یا ورودی مدل مولد نبوده است
                             </span>
                           )}
                         </span>
@@ -392,18 +393,18 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
           ))}
         </ul>
 
-        <h4 className="mt-4 text-[13px] font-semibold text-ink">Organ overlays</h4>
+        <h4 className="mt-4 text-[13px] font-semibold text-ink">افزودنی‌های اندام</h4>
         <p className="mt-0.5 text-ink/45">
-          Single organs that sit on top of whichever body is showing — each one a different person
-          again, and each doing something no atlas here can.
+          اندام‌های تک‌تکی که روی هر بدنی که نمایش داده می‌شود می‌نشینند — هر کدام دوباره انسانی
+          دیگر، و هر کدام کاری که هیچ مدلی اینجا نمی‌کند.
         </p>
         <ul className="mt-2 space-y-2">
           {overlays.map((o) => (
             <ModelCard
               key={o.id}
               title={`${o.icon} ${o.label}`}
-              subtitle={`${o.system} · ${o.instances.length === 1 ? 'one instance' : `${o.instances.length} instances`}${
-                o.animation ? ` · animated (${o.animation.name})` : ''
+              subtitle={`${o.system} · ${o.instances.length === 1 ? 'یک نمونه' : `${o.instances.length} نمونه`}${
+                o.animation ? ` · متحرک (${o.animation.name})` : ''
               }`}
               licence={o.licence}
               licenceUrl={o.licenceUrl}
@@ -416,7 +417,7 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
                   <p className="mt-1 text-[#8a6d3b]">{o.note}</p>
                   {!o.publishable && (
                     <p className="mt-1 font-semibold text-[#8a6d3b]">
-                      Not publishable yet — something about its provenance is unresolved upstream.
+                      هنوز قابل انتشار نیست — بخشی از منشأ آن در منبع اصلی روشن نشده است.
                     </p>
                   )}
                 </>
@@ -425,7 +426,7 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
           ))}
         </ul>
 
-        <h4 className="mt-4 text-[13px] font-semibold text-ink">Everything else</h4>
+        <h4 className="mt-4 text-[13px] font-semibold text-ink">سایر منابع</h4>
         <ul className="mt-2 space-y-2">
           {OTHER_RESOURCES.map((r) => (
             <li key={r.name} className="rounded-2xl border border-line bg-surface p-3">
@@ -447,9 +448,9 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
         </ul>
 
         <p className="mt-4 border-t border-line pt-3 text-ink/40">
-          The full pre-publication record — every asset, every third-party component inside it, and
-          what is still unresolved — is generated into <code>docs/LICENCE_LOG.md</code> from the
-          shipped files themselves, so it cannot drift from what actually ships.
+          سابقهٔ کامل پیش از انتشار — هر دارایی، هر بخش شخص ثالث داخل آن و هر چیزی که هنوز
+          حل نشده — از روی خود فایل‌های ارسالی در <code>docs/LICENCE_LOG.md</code> ساخته می‌شود،
+          بنابراین نمی‌تواند از آنچه واقعاً ارسال می‌شود جدا بیفتد.
         </p>
       </div>
     </dialog>

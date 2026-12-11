@@ -46,8 +46,8 @@ export function CanvasKeyboardShell({ children }: { children: ReactNode }) {
       ref={ref}
       className="scene-canvas-shell absolute inset-0"
       role="application"
-      aria-roledescription="3d model"
-      aria-label="Anatomy view. Arrow keys orbit, plus and minus zoom, page up and page down move along the body, 0 resets the framing."
+      aria-roledescription="مدل سه‌بعدی"
+      aria-label="نمای آناتومی. کلیدهای جهت می‌چرخانند، به‌علاوه و منهای بزرگ‌نمایی می‌کنند، Page Up و Page Down در طول بدن جابه‌جا می‌شوند و 0 نما را بازنشانی می‌کند."
       tabIndex={0}
       onKeyDown={(e) => {
         // Let every modified chord through: Cmd+R must still reload, and

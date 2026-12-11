@@ -57,7 +57,7 @@ export function InterpretationPanel() {
       setDocument(assertInterpretationDocument(parsed))
       setError(null)
     } catch {
-      setError('The selected file does not satisfy interpretation-contract.v0.2.')
+      setError('فایل انتخاب‌شده با قرارداد تفسیر نسخهٔ ۰٫۲ سازگار نیست.')
     }
   }
 
@@ -65,13 +65,13 @@ export function InterpretationPanel() {
     <section className="flex flex-col gap-3 rounded-3xl border border-line bg-panel p-4 backdrop-blur-panel">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-semibold text-ink">Interpretation states</h2>
+          <h2 className="text-sm font-semibold text-ink">وضعیت‌های تفسیری</h2>
           <p className="mt-0.5 text-[10px] leading-snug text-muted">
-            Categorical states supplied by the validated upstream document.
+            وضعیت‌های دسته‌بندی‌شده‌ای که سند معتبر بالادستی در اختیار می‌گذارد.
           </p>
         </div>
         <label className="cursor-pointer rounded-full bg-raised px-2.5 py-1 text-[10px] text-ink shadow-sm transition hover:opacity-80">
-          Load JSON
+          بارگذاری JSON
           <input
             type="file"
             accept="application/json,.json"
@@ -83,17 +83,17 @@ export function InterpretationPanel() {
 
       {interpretationDocument ? (
         <div className="flex items-center justify-between gap-2 rounded-xl bg-track px-2.5 py-2 text-[10px] text-muted">
-          <span>Validated v0.2 · {interpretationDocument.as_of}</span>
+          <span>تأییدشده نسخهٔ ۰٫۲ · {interpretationDocument.as_of}</span>
           <button
             onClick={() => setDocument(null)}
             className="shrink-0 transition hover:text-ink"
           >
-            clear
+            پاک کردن
           </button>
         </div>
       ) : (
         <p className="rounded-xl bg-track px-2.5 py-2 text-[10px] leading-snug text-muted">
-          No interpretation document loaded. Anatomy remains in the no-data treatment.
+          سند تفسیری بارگذاری نشده است. آناتومی بدون داده نمایش داده می‌شود.
         </p>
       )}
 
@@ -132,9 +132,9 @@ export function InterpretationPanel() {
 
               <div className="mt-1 pl-5 text-[10px] leading-snug text-muted">
                 {!interpretationDocument
-                  ? 'No document loaded'
+                  ? 'سندی بارگذاری نشده'
                   : states.length === 0
-                    ? 'No interpretation state supplied'
+                    ? 'وضعیت تفسیری داده نشده'
                     : states.map((state) => {
                         const visual = styleForState(state)
                         return (
@@ -147,7 +147,9 @@ export function InterpretationPanel() {
                             <span className="text-ink/75">{visual.label}</span>
                             <span> · {state.geometry.fma_id}</span>
                             {!state.sufficient_data && (
-                              <span className="block pl-4">Not enough input data — {state.insufficient_reason}</span>
+                              <span className="block pl-4">
+                                دادهٔ ورودی کافی نیست — {state.insufficient_reason}
+                              </span>
                             )}
                           </div>
                         )
@@ -159,7 +161,7 @@ export function InterpretationPanel() {
       </div>
 
       <div className="border-t border-line pt-3">
-        <div className="mb-2 text-[10px] uppercase tracking-wide text-muted">Legend</div>
+        <div className="mb-2 text-[10px] uppercase tracking-wide text-muted">راهنما</div>
         <div className="grid grid-cols-2 gap-1.5">
           {Object.values(INTERPRETATION_STYLES).map((style) => (
             <div key={style.key} className="flex items-center gap-1.5 text-[9px] text-muted">
@@ -200,7 +202,7 @@ export function InterpretationEvidencePanel() {
   return (
     <section className="flex flex-col gap-2 rounded-3xl border border-line bg-panel p-4 backdrop-blur-panel">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-sm font-semibold text-ink">Evidence not placed on anatomy</h2>
+        <h2 className="text-sm font-semibold text-ink">شواهد جای‌گذاری‌نشده روی آناتومی</h2>
         <span className="rounded-full bg-track px-2 py-0.5 text-[10px] tabular-nums text-muted">
           {unplacedCount}
         </span>
@@ -208,10 +210,12 @@ export function InterpretationEvidencePanel() {
 
       {!interpretationDocument ? (
         <p className="text-[10px] leading-snug text-muted">
-          No interpretation document loaded; no supplied evidence has been hidden.
+          سند تفسیری بارگذاری نشده است؛ هیچ شاهدی پنهان نشده است.
         </p>
       ) : supplied.length === 0 && placements.length === 0 ? (
-        <p className="text-[10px] leading-snug text-muted">No supplied groups or placement issues.</p>
+        <p className="text-[10px] leading-snug text-muted">
+          هیچ گروه داده‌شده یا مشکل جای‌گذاری وجود ندارد.
+        </p>
       ) : null}
 
       {supplied.map((entry, entryIndex) => (
@@ -240,11 +244,11 @@ export function InterpretationEvidencePanel() {
 
       {absent.length > 0 && (
         <div className="border-t border-line pt-2">
-          <div className="text-[10px] font-medium text-ink">Contract notices</div>
+          <div className="text-[10px] font-medium text-ink">یادداشت‌های قرارداد</div>
           <ul className="mt-1 space-y-1 text-[10px] text-muted">
             {absent.map((systemId) => (
               <li key={systemId}>
-                {SYSTEM_LABELS[systemId]}: No interpretation state supplied
+                {SYSTEM_LABELS[systemId]}: وضعیت تفسیری داده نشده است
               </li>
             ))}
           </ul>

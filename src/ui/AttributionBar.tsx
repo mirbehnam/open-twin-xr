@@ -318,7 +318,7 @@ export function OrganOverlayRow() {
               onClick={() => toggle(id)}
               title={
                 missing
-                  ? `${o.label} is not installed on this server — the asset was not shipped with this build`
+                  ? `${o.label} روی این سرور نصب نیست — دارایی همراه این نسخه ارسال نشده است`
                   : `${o.attribution} ${o.note}`
               }
             >
@@ -336,7 +336,7 @@ export function OrganOverlayRow() {
                 {o.icon}
               </span>
               {o.label}
-              {missing && <span className="text-[9px] text-muted/60">not installed</span>}
+              {missing && <span className="text-[9px] text-muted/60">نصب نشده</span>}
             </DockPill>
           )
         })}
@@ -356,7 +356,7 @@ export function OrganOverlayRow() {
           <div className="flex items-baseline justify-between">
             <span className="text-muted">ضربان قلب</span>
             <span className="tabular-nums font-semibold">
-              {bpm} <span className="font-normal text-muted">bpm</span>
+              {bpm} <span className="font-normal text-muted">تپش/دقیقه</span>
             </span>
           </div>
           <input

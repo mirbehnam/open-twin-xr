@@ -8,18 +8,18 @@ import {
 } from './interpretationContract'
 
 export const RESEARCH_USE_FOOTER =
-  'Research-use visualisation only. This viewer renders supplied interpretation states and does not provide medical advice.'
+  'فقط برای نمایش پژوهشی. این نمایشگر وضعیت‌های تفسیری را که در اختیارش قرار می‌گیرد نشان می‌دهد و توصیهٔ پزشکی نمی‌دهد.'
 
 export const SYSTEM_LABELS: Record<InterpretationSystemId, string> = {
-  musculoskeletal: 'Musculoskeletal',
-  cardiovascular: 'Cardiovascular',
-  nervous: 'Nervous',
-  respiratory: 'Respiratory',
-  metabolic: 'Metabolic',
-  digestive: 'Digestive',
-  endocrine: 'Endocrine',
-  integumentary: 'Integumentary',
-  reproductive: 'Reproductive',
+  musculoskeletal: 'دستگاه حرکتی',
+  cardiovascular: 'دستگاه گردش خون',
+  nervous: 'دستگاه عصبی',
+  respiratory: 'دستگاه تنفس',
+  metabolic: 'سوخت‌وساز',
+  digestive: 'دستگاه گوارش',
+  endocrine: 'دستگاه درون‌ریز',
+  integumentary: 'پوست',
+  reproductive: 'دستگاه تولیدمثل',
 }
 
 export type InterpretationVisualKey = Severity | 'no_data'
@@ -47,7 +47,7 @@ export interface InterpretationVisualStyle {
 export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, InterpretationVisualStyle> = {
   no_data: {
     key: 'no_data',
-    label: 'No interpretation data',
+    label: 'بدون دادهٔ تفسیری',
     color: '#3f342c',
     patternToken: 0,
     swatch:
@@ -55,7 +55,7 @@ export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, Interpretati
   },
   none: {
     key: 'none',
-    label: 'No interpreted severity',
+    label: 'بدون شدت تفسیرشده',
     color: '#ded5f1',
     patternToken: 1,
     swatch:
@@ -63,7 +63,7 @@ export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, Interpretati
   },
   borderline: {
     key: 'borderline',
-    label: 'Borderline',
+    label: 'مرزی',
     color: '#c5b4e4',
     patternToken: 2,
     swatch:
@@ -71,7 +71,7 @@ export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, Interpretati
   },
   mild: {
     key: 'mild',
-    label: 'Mild',
+    label: 'خفیف',
     color: '#a58bd2',
     patternToken: 3,
     swatch:
@@ -79,7 +79,7 @@ export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, Interpretati
   },
   moderate: {
     key: 'moderate',
-    label: 'Moderate',
+    label: 'متوسط',
     color: '#8061bb',
     patternToken: 4,
     swatch:
@@ -87,7 +87,7 @@ export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, Interpretati
   },
   marked: {
     key: 'marked',
-    label: 'Marked',
+    label: 'شدید',
     color: '#593b8d',
     patternToken: 5,
     swatch:
@@ -95,7 +95,7 @@ export const INTERPRETATION_STYLES: Record<InterpretationVisualKey, Interpretati
   },
   indeterminate: {
     key: 'indeterminate',
-    label: 'Indeterminate',
+    label: 'نامشخص',
     color: '#ddd4e8',
     patternToken: 6,
     swatch:
@@ -183,7 +183,7 @@ export function placementIssues(
         systemId: state.system_id,
         fmaId,
         reason: 'duplicate_fma_state',
-        message: `Multiple supplied states target ${fmaId}; no value was painted.`,
+        message: `چند وضعیت برای ${fmaId} داده شده است؛ هیچ مقداری رنگ نشد.`,
       })
     } else if (!availableFmaIds.has(fmaId)) {
       out.push({
@@ -191,7 +191,7 @@ export function placementIssues(
         systemId: state.system_id,
         fmaId,
         reason: 'no_fma_match',
-        message: `${fmaId} has no exact match in the active anatomy.`,
+        message: `${fmaId} تطابق دقیقی در آناتومی فعال ندارد.`,
       })
     }
 
@@ -203,7 +203,7 @@ export function placementIssues(
         systemId: state.system_id,
         fmaId,
         reason: 'uberon_unverified',
-        message: `${uberonId} could not be confirmed by the curated bridge; placement still uses ${fmaId}.`,
+        message: `${uberonId} با پل واژه‌نامه تأیید نشد؛ جای‌گذاری همچنان از ${fmaId} استفاده می‌کند.`,
       })
     } else if (!bridge.fma.includes(fmaId)) {
       out.push({
@@ -211,7 +211,7 @@ export function placementIssues(
         systemId: state.system_id,
         fmaId,
         reason: 'uberon_mismatch',
-        message: `${uberonId} does not agree with ${fmaId}; placement was not redirected.`,
+        message: `${uberonId} با ${fmaId} هم‌خوان نیست؛ جای‌گذاری تغییر داده نشد.`,
       })
     }
   })

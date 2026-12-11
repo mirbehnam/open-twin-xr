@@ -273,8 +273,8 @@ export const ORGAN_OVERLAYS: Record<OrganOverlayId, OrganOverlay> = {
      */
     publishable: true,
     note:
-      'One CARDIOHANCE study participant’s heart, shared with local ethics approval — ' +
-      'a different person from the body it sits inside, at their measured size.',
+      'قلب یکی از شرکت‌کنندگان مطالعهٔ CARDIOHANCE است که با تأیید اخلاقی محلی به اشتراک ' +
+      'گذاشته شده — انسانی متفاوت از بدنی که قلب داخل آن است، با اندازهٔ واقعی خودش.',
   },
 
   /**

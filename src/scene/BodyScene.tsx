@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, ContactShadows } from '@react-three/drei'
-import { AgXToneMapping, PMREMGenerator } from 'three'
+import { AgXToneMapping, MOUSE, PMREMGenerator, TOUCH } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { SCENE_DEFAULTS, registerScene, type DevSceneHandle } from './tuning'
@@ -128,6 +128,8 @@ function FocusControls() {
       autoRotateSpeed={0.6}
       enablePan
       screenSpacePanning
+      mouseButtons={{ LEFT: MOUSE.ROTATE, MIDDLE: MOUSE.PAN, RIGHT: MOUSE.PAN }}
+      touches={{ ONE: TOUCH.ROTATE, TWO: TOUCH.DOLLY_PAN }}
       minDistance={0.15}
       maxDistance={5}
       target={[0, focusY, 0]}

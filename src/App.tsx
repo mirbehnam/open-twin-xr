@@ -3,7 +3,7 @@ import { loadTwin } from './data/adapter'
 import { useTwin } from './store'
 import { BodyScene } from './scene/BodyScene'
 import { StructurePanel } from './ui/StructurePanel'
-import { SceneDock } from './ui/SceneDock'
+import { SceneDock, SceneDockBody } from './ui/SceneDock'
 import { CanvasKeyboardShell } from './ui/CanvasKeyboardShell'
 import { ParametricPanel } from './ui/ParametricPanel'
 import { SourcesButton } from './ui/SourcesModal'
@@ -124,7 +124,7 @@ export default function App() {
               <InterpretationEvidencePanel />
             </>
           )}
-          {parametric ? <ParametricPanel /> : <StructurePanel />}
+          {parametric ? <ParametricPanel /> : <StructurePanel footer={<SceneDockBody />} />}
           <div className="mt-auto flex items-center justify-between gap-2 px-1 pb-1" dir="rtl">
             <p className="text-[10px] leading-relaxed text-muted/60">
               BodyParts3D · HuBMAP HRA — CC BY 4.0

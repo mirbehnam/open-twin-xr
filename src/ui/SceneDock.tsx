@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { useTwin } from '../store'
 import { OrganOverlayRow } from './AttributionBar'
 import { FramingControls } from './FocusSlider'
@@ -36,77 +36,41 @@ import { MaterialTuner } from './MaterialTuner'
  * position alone, and a caption says it in one word while costing no space.
  */
 export function SceneDock() {
-  /**
-   * Collapsed state is local, and deliberately not in the store or persisted.
-   *
-   * Nothing else needs to read it, and it is a momentary preference — "get out of
-   * the way while I look at this" — not a setting. Reloading to a hidden control
-   * panel would be a worse default than reloading to a visible one.
-   */
-  const [open, setOpen] = useState(true)
-  const parametric = useTwin((s) => s.anatomyMode) === 'parametric'
-  const viewerMode = useTwin((s) => s.viewerMode)
-
   return (
-    <div className="pointer-events-none absolute inset-2.5 z-20 flex items-start justify-between gap-3">
-      <div className="pointer-events-auto flex max-w-[min(62%,22rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm backdrop-blur">
-        {/*
-          The handle stays mounted in both states, so it is the same control in the
-          same place rather than a button that appears where the panel used to be.
-          Collapsed, the card shrinks to just this row.
-        */}
-        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
-          <span
-            className={
-              'text-[9px] font-semibold uppercase tracking-[0.11em] text-muted/70 ' +
-              (open ? 'sr-only' : '')
-            }
-          >
-            Controls
-          </span>
-          <button
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-controls={DOCK_BODY_ID}
-            title={open ? 'بستن کنترل‌ها' : 'نمایش کنترل‌ها'}
-            className="ml-auto rounded-md px-1.5 py-0.5 text-[13px] leading-none text-muted transition hover:bg-raised/60 hover:text-ink"
-          >
-            {/* Points the way the panel will move: ‹ folds it away, › brings it back. */}
-            <span aria-hidden="true">{open ? '‹' : '›'}</span>
-          </button>
-        </div>
-
-        {open && (
-          <div id={DOCK_BODY_ID} className="flex flex-col">
-            {/*
-              Overlays are organ replacements for an ATLAS, and the parametric
-              mode has no atlas — `Body` returns early and never mounts them.
-            */}
-            {viewerMode === 'viewer' && !parametric && (
-              <DockGroup label="افزودنی‌ها">
-                <OrganOverlayRow />
-              </DockGroup>
-            )}
-            {viewerMode === 'viewer' && (
-              <>
-                <DockGroup label="بررسی">
-                  <InspectControls />
-                </DockGroup>
-                <DockGroup label="نمایش">
-                  <LookControls />
-                </DockGroup>
-              </>
-            )}
-          </div>
-        )}
-      </div>
-
-      {open && <FramingControls />}
+    <div className="pointer-events-none absolute inset-2.5 z-20 flex items-start justify-end">
+      <FramingControls />
     </div>
   )
 }
 
-const DOCK_BODY_ID = 'scene-dock-body'
+/**
+ * The overlay, inspect and look groups, moved into the right-hand panel so the
+ * canvas has a single place for controls instead of a second floating card.
+ */
+export function SceneDockBody() {
+  const parametric = useTwin((s) => s.anatomyMode) === 'parametric'
+  const viewerMode = useTwin((s) => s.viewerMode)
+
+  return (
+    <div className="flex flex-col">
+      {viewerMode === 'viewer' && !parametric && (
+        <DockGroup label="افزودنی‌ها">
+          <OrganOverlayRow />
+        </DockGroup>
+      )}
+      {viewerMode === 'viewer' && (
+        <>
+          <DockGroup label="بررسی">
+            <InspectControls />
+          </DockGroup>
+          <DockGroup label="نمایش">
+            <LookControls />
+          </DockGroup>
+        </>
+      )}
+    </div>
+  )
+}
 
 /**
  * One captioned row of the dock.
@@ -206,17 +170,17 @@ function InspectControls() {
   const MODES = [
     {
       id: 'ontology' as const,
-      label: 'Ontology',
+      label: 'هستی‌شناسی',
       title:
-        'Colour each structure by whether it carries an ontology term — blue mapped, sand not ' +
-        'yet mapped. On Z-Anatomy that is 1,048 of 3,614; this shows which ones.',
+        'رنگ‌آمیزی هر ساختار بر اساس اینکه شناسهٔ آناتومیکی دارد یا نه — آبی دارای شناسه، ' +
+        'شنی بدون شناسه. این نشان می‌دهد کدام ساختارها نام‌گذاری شده‌اند.',
     },
     {
       id: 'licence' as const,
-      label: 'Licence',
+      label: 'مجوز',
       title:
-        'Colour each structure by whether it comes from a third-party component under terms ' +
-        'stricter than the atlas’s own. Violet structures are non-commercial.',
+        'رنگ‌آمیزی هر ساختار بر اساس اینکه از بخشی با مجوز سخت‌گیرانه‌تر آمده است یا نه. ' +
+        'ساختارهای بنفش غیرتجاری هستند.',
     },
   ]
 
@@ -231,12 +195,12 @@ function InspectControls() {
           title={
             hasStructures
               ? m.title
-              : 'This atlas carries no per-structure identity, so there is nothing to colour ' +
-                'structure by. Try Z-Anatomy.'
+              : 'این مدل برای ساختارهای جداگانه شناسه ندارد، بنابراین چیزی برای رنگ‌آمیزی ' +
+                'وجود ندارد.'
           }
         >
           {m.label}
-          {!hasStructures && <span className="text-[9px] text-muted/60">n/a</span>}
+          {!hasStructures && <span className="text-[9px] text-muted/60">ناموجود</span>}
         </DockPill>
       ))}
 
@@ -251,14 +215,13 @@ function InspectControls() {
         onClick={() => setLabel(!label)}
         title={
           hasStructures
-            ? 'Float the selected structure’s name and ontology term at the structure itself. ' +
-              'Hidden while the exploded view is open, because the explode happens in the ' +
-              'vertex shader and a label cannot follow it.'
-            : 'This atlas carries no per-structure identity, so there is nothing to label.'
+            ? 'نام ساختار انتخاب‌شده را روی خودش نمایش بده. در نمای بازشده پنهان می‌شود، ' +
+              'چون جداشدن در سایه‌زن رأس انجام می‌شود و برچسب نمی‌تواند دنبالش کند.'
+            : 'این مدل برای ساختارهای جداگانه شناسه ندارد، بنابراین چیزی برای برچسب‌گذاری نیست.'
         }
       >
-        Label
-        {!hasStructures && <span className="text-[9px] text-muted/60">n/a</span>}
+        برچسب
+        {!hasStructures && <span className="text-[9px] text-muted/60">ناموجود</span>}
       </DockPill>
     </div>
   )
@@ -310,41 +273,41 @@ function LookControls() {
           onClick={() => setGlassHull(!glassHull)}
           title={
             hasHull
-              ? 'Render the skin as glass: clear where it faces you, bright at grazing angles, ' +
-                'so the body keeps its outline without veiling the anatomy'
-              : 'This atlas has no skin mesh, so there is nothing for the effect to act on'
+              ? 'پوست را شیشه‌ای کن: جایی که رو به توست شفاف و در لبه‌ها روشن، تا بدن ' +
+                'خط بیرونی‌اش را نگه دارد و اندام‌ها دیده شوند'
+              : 'این مدل پوست ندارد، بنابراین این افکت چیزی برای اثرگذاری ندارد'
           }
         >
-          Glass hull
+          پوسته شیشه‌ای
           {/* Says why it is inert rather than looking broken. Two of the seven
               atlases genuinely ship no integumentary geometry. */}
           {!hasHull && availability !== null && (
-            <span className="text-[9px] text-muted/60">no skin</span>
+            <span className="text-[9px] text-muted/60">بدون پوست</span>
           )}
         </DockPill>
 
         <DockPill
           on={stage}
           onClick={() => setStage(!stage)}
-          title="Ground rings and a backdrop falloff, so the body stands somewhere. Presentation only — unlabelled and unevenly spaced so it cannot be read as a scale"
+          title="حلقه‌های زمین و محو شدن پس‌زمینه، تا بدن جایی ایستاده باشد. فقط ظاهری است — بدون برچسب و با فاصله‌های نامساوی، تا با مقیاس اشتباه گرفته نشود"
         >
-          Stage
+          صحنه
         </DockPill>
 
         <DockPill
           on={spin}
           onClick={() => setSpin(!spin)}
-          title={spin ? 'Stop the turntable' : 'Orbit the camera slowly around the body'}
+          title={spin ? 'توقف چرخش' : 'چرخاندن آرام دوربین دور بدن'}
         >
-          {spin ? 'Spinning' : 'Spin'}
+          {spin ? 'در حال چرخش' : 'چرخش'}
         </DockPill>
 
         <DockPill
           on={theme === 'dark'}
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          title={theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'}
+          title={theme === 'dark' ? 'تغییر به زمینهٔ روشن' : 'تغییر به زمینهٔ تیره'}
         >
-          {theme === 'dark' ? 'Dark' : 'Light'}
+          {theme === 'dark' ? 'تیره' : 'روشن'}
         </DockPill>
       </div>
 

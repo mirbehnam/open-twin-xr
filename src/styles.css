@@ -135,6 +135,11 @@ body {
  * it. Inset it instead, so it reads as "the model has keyboard focus" rather
  * than as a stray line at the panel edge.
  */
+.scene-canvas-shell {
+  /* Let OrbitControls own one- and two-finger gestures instead of page scrolling. */
+  touch-action: none;
+}
+
 .scene-canvas-shell:focus-visible {
   outline: 2px solid #5ad2a8;
   outline-offset: -2px;

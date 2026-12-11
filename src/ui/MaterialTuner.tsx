@@ -29,10 +29,10 @@ import {
 
 /** Ranges cover the plausible span for tissue, not the full 0..1. */
 const SLIDERS = [
-  { prop: 'roughness', label: 'matte', min: 0, max: 1, step: 0.01 },
-  { prop: 'clearcoat', label: 'wet sheen', min: 0, max: 1, step: 0.01 },
-  { prop: 'clearcoatRoughness', label: 'sheen spread', min: 0, max: 1, step: 0.01 },
-  { prop: 'sheen', label: 'fibre sheen', min: 0, max: 1, step: 0.01 },
+  { prop: 'roughness', label: 'ماتی', min: 0, max: 1, step: 0.01 },
+  { prop: 'clearcoat', label: 'براقی', min: 0, max: 1, step: 0.01 },
+  { prop: 'clearcoatRoughness', label: 'پخش براقی', min: 0, max: 1, step: 0.01 },
+  { prop: 'sheen', label: 'درخشش الیاف', min: 0, max: 1, step: 0.01 },
   /**
    * Per-tissue transparency, the same idea as the Body hull slider but aimed at
    * one tissue rather than the skin: drop muscle to see the skeleton through it,
@@ -42,7 +42,7 @@ const SLIDERS = [
    * from one you switched off, and the visibility checkboxes already do that
    * honestly.
    */
-  { prop: 'opacity', label: 'see-through', min: 0.12, max: 1, step: 0.01 },
+  { prop: 'opacity', label: 'شفافیت', min: 0.12, max: 1, step: 0.01 },
 ] as const
 
 type Prop = (typeof SLIDERS)[number]['prop']
@@ -102,17 +102,36 @@ function defaultsFor(key: TissueKey) {
   )
 }
 
+const SYSTEM_LABEL_FA: Record<string, string> = {
+  cardiovascular: 'دستگاه گردش خون',
+  musculoskeletal: 'دستگاه حرکتی',
+  respiratory: 'دستگاه تنفس',
+  metabolic: 'سوخت‌وساز',
+  nervous: 'دستگاه عصبی',
+  digestive: 'دستگاه گوارش',
+  endocrine: 'دستگاه درون‌ریز',
+  reproductive: 'دستگاه تولیدمثل',
+  integumentary: 'پوست',
+}
+
+const LAYER_LABEL_FA: Record<string, string> = {
+  organ: 'اندام‌ها',
+  connective: 'بافت پیوندی',
+  muscle: 'ماهیچه‌ها',
+  bone: 'استخوان‌ها',
+}
+
 function prettyName(key: TissueKey): string {
   const [system, layer] = key.split('|')
-  if (layer && layer !== 'organ' && layer !== 'undefined') return layer
+  if (layer && layer !== 'organ' && layer !== 'undefined') return LAYER_LABEL_FA[layer] ?? layer
   /**
    * A null system is a REAL category here, not a mapping failure — the body-regions
    * atlas and the lymphoid organs carry no `SystemId` on purpose. It reached the
    * panel as a row labelled "Null", which reads as a bug in a list of tissue names.
    * `defaultsFor` above already handled the same string; this did not.
    */
-  if (system === 'null' || system === 'undefined') return 'unresolved'
-  return system
+  if (system === 'null' || system === 'undefined') return 'نامشخص'
+  return SYSTEM_LABEL_FA[system] ?? system
 }
 
 function Slider({
@@ -238,13 +257,13 @@ export function MaterialTuner() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        title="Adjust how wet or matte each tissue reads"
+        title="تنظیم میزان براقی یا مات بودن هر بافت"
         className={
           'self-start rounded-lg px-2 py-1 text-[11px] leading-tight transition ' +
           (open ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:bg-raised/60 hover:text-ink')
         }
       >
-        Tissue finish{open ? ' ▾' : ' ▸'}
+        ظاهر بافت{open ? ' ▾' : ' ▸'}
       </button>
 
       {open && (
@@ -254,7 +273,7 @@ export function MaterialTuner() {
           {scene && (
             <div className="mb-2 border-b border-line pb-2">
               <Slider
-                label="light"
+                label="نور"
                 min={0}
                 max={3}
                 step={0.01}
@@ -265,7 +284,7 @@ export function MaterialTuner() {
                 }}
               />
               <Slider
-                label="exposure"
+                label="نوردهی"
                 min={0.2}
                 max={2}
                 step={0.01}
@@ -280,7 +299,7 @@ export function MaterialTuner() {
 
           <div className="max-h-[46vh] overflow-y-auto">
             {keys.length === 0 ? (
-              <div className="py-2 text-[11px] text-muted">Waiting for the atlas…</div>
+              <div className="py-2 text-[11px] text-muted">در حال آماده‌سازی…</div>
             ) : (
               keys.map((k) => <TissueRow key={k} tissueKey={k} onChange={bump} />)
             )}
@@ -288,15 +307,15 @@ export function MaterialTuner() {
 
           <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
             <button onClick={reset} className="text-[10px] text-muted transition hover:text-ink">
-              Reset to defaults
+              بازگشت به پیش‌فرض
             </button>
             {devTuning() && (
               <button
                 onClick={copy}
-                title="Copy as a tissueSurface() block"
+                title="کپی مقادیر به‌صورت بلوک tissueSurface()"
                 className="text-[10px] text-muted transition hover:text-ink"
               >
-                {copied ? 'copied' : 'copy values'}
+                {copied ? 'کپی شد' : 'کپی مقادیر'}
               </button>
             )}
           </div>

@@ -38,11 +38,11 @@ export function FramingControls() {
     // No edge anchoring and no width constant: `SceneDock` places this against the
     // right edge and owns the gap to the dock. The `right-[84px]` magic number that
     // used to sit in MaterialTuner existed only to clear this column.
-    <div className="pointer-events-auto flex max-h-full flex-col items-stretch gap-1.5 rounded-2xl border border-line bg-surface px-1.5 py-2 shadow-sm backdrop-blur">
-      <div className="text-center text-[9px] font-semibold uppercase tracking-[0.11em] text-muted/70">
+    <div className="pointer-events-auto flex max-h-full min-w-[150px] flex-col items-stretch gap-2.5 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-surface px-2.5 py-3 shadow-sm backdrop-blur">
+      <div className="text-center text-xs font-bold text-muted/80">
         نما
       </div>
-      <div className="flex flex-col gap-0.5">
+      <div className="flex flex-col gap-1">
         {PRESETS.map((p) => {
           // Nearest preset wins the highlight, so the label reflects where the
           // camera actually is after a free pan.
@@ -57,7 +57,7 @@ export function FramingControls() {
               title={p.title}
               aria-pressed={active}
               className={
-                'rounded-lg px-2 py-1 text-[10px] leading-tight transition ' +
+                'rounded-lg px-3 py-1.5 text-sm font-bold leading-tight transition ' +
                 (active ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:bg-raised/60 hover:text-ink')
               }
             >
@@ -67,7 +67,7 @@ export function FramingControls() {
         })}
       </div>
 
-      <div className="flex h-32 items-center justify-center">
+      <div className="flex h-44 items-center justify-center">
         {/* A range input rotated to run bottom-to-top, so dragging up moves the
             view up the body rather than inverting the mental model. */}
         <input
@@ -77,7 +77,7 @@ export function FramingControls() {
           max={Math.round(MAX_Y * 100)}
           value={Math.round(focusY * 100)}
           onChange={(e) => setFocusY(Number(e.target.value) / 100, null)}
-          className="h-1.5 w-28 origin-center -rotate-90 accent-[#4f9c84]"
+          className="h-1.5 w-36 origin-center -rotate-90 accent-[#4f9c84]"
         />
       </div>
 
@@ -132,15 +132,15 @@ function CameraButtons() {
     <div className="flex flex-col gap-0.5 border-t border-line pt-1.5">
       <div className="flex gap-0.5">
         <Btn
-          label="Rotate left"
-          title="Rotate the view left (left arrow)"
+          label="چرخش به چپ"
+          title="چرخاندن نما به چپ (کلید جهت چپ)"
           onClick={() => cameraCommands()?.orbit(-ORBIT_STEP * 3, 0)}
         >
           ↺
         </Btn>
         <Btn
-          label="Rotate right"
-          title="Rotate the view right (right arrow)"
+          label="چرخش به راست"
+          title="چرخاندن نما به راست (کلید جهت راست)"
           onClick={() => cameraCommands()?.orbit(ORBIT_STEP * 3, 0)}
         >
           ↻
@@ -148,15 +148,15 @@ function CameraButtons() {
       </div>
       <div className="flex gap-0.5">
         <Btn
-          label="Zoom in"
-          title="Move closer (+)"
+          label="نزدیک‌تر"
+          title="نزدیک‌تر شدن (+)"
           onClick={() => cameraCommands()?.dolly(1 / (DOLLY_STEP * 1.6))}
         >
           ＋
         </Btn>
         <Btn
-          label="Zoom out"
-          title="Move away (−)"
+          label="دورتر"
+          title="دورتر شدن (−)"
           onClick={() => cameraCommands()?.dolly(DOLLY_STEP * 1.6)}
         >
           －
