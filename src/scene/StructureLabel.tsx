@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, LinearFilter, type Group } from 'three'
 import { useTwin } from '../store'
 import { structureTerm } from './structureEntry'
+import { structureNameFa } from '../data/structureNamesFa'
 
 /**
  * A label floating at the selected structure, in the scene rather than in the DOM.
@@ -51,7 +52,9 @@ export function StructureLabel() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return null
 
-    const title = e.name + (e.side ? ` (${e.side})` : '')
+    const title =
+      structureNameFa(e.name) +
+      (e.side ? ` (${e.side === 'left' ? 'چپ' : e.side === 'right' ? 'راست' : e.side})` : '')
     const term = structureTerm(e)
 
     ctx.clearRect(0, 0, W, H)
@@ -67,19 +70,21 @@ export function StructureLabel() {
     ctx.fill()
 
     ctx.textBaseline = 'top'
+    ctx.direction = 'rtl'
+    ctx.textAlign = 'right'
     ctx.fillStyle = '#1e2a32'
     let size = 34
-    ctx.font = `600 ${size}px system-ui, -apple-system, Segoe UI, sans-serif`
+    ctx.font = `600 ${size}px Vazirmatn, system-ui, -apple-system, Segoe UI, sans-serif`
     while (size > 18 && ctx.measureText(title).width > W - 60) {
       size -= 2
-      ctx.font = `600 ${size}px system-ui, -apple-system, Segoe UI, sans-serif`
+      ctx.font = `600 ${size}px Vazirmatn, system-ui, -apple-system, Segoe UI, sans-serif`
     }
-    ctx.fillText(title, 30, 26)
+    ctx.fillText(title, W - 30, 26)
 
     if (term) {
       ctx.fillStyle = '#5c6b78'
       ctx.font = '400 22px ui-monospace, SFMono-Regular, Menlo, monospace'
-      ctx.fillText(term, 30, 30 + size + 6)
+      ctx.fillText(term, W - 30, 30 + size + 6)
     }
 
     const tex = new CanvasTexture(canvas)

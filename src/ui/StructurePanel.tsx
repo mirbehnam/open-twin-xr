@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { scoreToColor, NO_DATA_SWATCH_CSS } from '../scene/metricColor'
 import { anatomicalColor } from '../scene/anatomyPalette'
 import { useTwin, type AnatomyLayer } from '../store'
+import { structureNameFa } from '../data/structureNamesFa'
 
 /**
  * Layer toggles, grouped the way people actually want to peel a body.
@@ -108,12 +109,12 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
   const allVisible = hiddenSystems.length === 0
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl border border-line bg-panel p-5 backdrop-blur-panel">
-      <div className="flex items-baseline justify-between">
-        <h3 className="text-xl font-black text-ink">آناتومی</h3>
+    <div className="flex min-w-0 flex-col gap-2 rounded-3xl border border-line bg-panel p-2.5 backdrop-blur-panel lg:gap-3 lg:p-5">
+      <div className="flex items-baseline justify-between gap-1">
+        <h3 className="text-base font-black text-ink lg:text-xl">آناتومی</h3>
         <button
           onClick={() => setAllSystems(!allVisible, allIds)}
-          className="text-sm font-bold text-muted transition hover:text-ink"
+          className="text-[11px] font-bold text-muted transition hover:text-ink lg:text-sm"
         >
           {allVisible ? 'پنهان کردن همه' : 'نمایش همه'}
         </button>
@@ -124,7 +125,7 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
           a blend. See src/scene/anatomyPalette.ts. Hidden in Interpretation
           because that view has its own categorical legend. */}
       {viewerMode === 'viewer' && (
-      <div className="flex gap-0.5 rounded-full bg-track p-0.5 text-sm font-bold">
+      <div className="flex gap-0.5 rounded-full bg-track p-0.5 text-[11px] font-bold lg:text-sm">
         {(['anatomical', 'metrics'] as const).map((m) => (
           <button
             key={m}
@@ -136,7 +137,7 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
                 : 'رنگ‌آمیزی بر اساس داده‌های هر دستگاه — مقیاس خاکستری‌آبی.'
             }
             className={
-              'flex-1 rounded-full px-2 py-1.5 capitalize transition ' +
+              'flex-1 rounded-full px-1.5 py-1 capitalize transition lg:px-2 lg:py-1.5 ' +
               (colourMode === m ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:text-ink')
             }
           >
@@ -149,7 +150,10 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
       {/* Hover readout. Reserves its line so the panel does not jump.
 
           Deliberately NOT a live region — see the one below. */}
-      <div className="min-h-[22px] text-sm font-semibold leading-tight text-ink/70">
+      <div
+        data-hover-readout
+        className="min-h-[22px] text-[11px] font-semibold leading-tight text-ink/70 lg:text-sm"
+      >
         {hovered ?? <span className="text-muted">روی یک اندام نگه دارید تا نام آن نمایش داده شود</span>}
       </div>
 
@@ -179,9 +183,11 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
       */}
       <div role="status" aria-live="polite" className="sr-only">
         {selectedStructure
-          ? `انتخاب‌شده: ${selectedStructure.entry.name}${
-              selectedStructure.entry.side ? `، ${selectedStructure.entry.side}` : ''
-            }${selectedStructure.entry.system ? `، دستگاه ${selectedStructure.entry.system}` : ''}`
+          ? `انتخاب‌شده: ${structureNameFa(selectedStructure.entry.name)}${
+              selectedStructure.entry.side
+                ? `، ${selectedStructure.entry.side === 'left' ? 'چپ' : selectedStructure.entry.side === 'right' ? 'راست' : selectedStructure.entry.side}`
+                : ''
+            }${selectedStructure.entry.system ? `، دستگاه ${systemName(selectedStructure.entry.system, selectedStructure.entry.system)}` : ''}`
           : selected
             ? `انتخاب‌شده: ${systems.find((s) => s.id === selected)?.name ?? selected}${
                 selectedLayer ? `، ${selectedLayer}` : ''
@@ -214,13 +220,13 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
           const swatch = noData ? { background: NO_DATA_SWATCH_CSS } : { background: colour }
           return (
             <div key={sys.id} className="flex flex-col gap-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 lg:gap-3">
               <button
                 onClick={() => toggleSystem(sys.id)}
                 aria-pressed={!off}
                 title={off ? `نمایش ${systemName(sys.id, sys.name)}` : `پنهان کردن ${systemName(sys.id, sys.name)}`}
                 className={
-                  'h-5 w-5 shrink-0 rounded-md border transition ' +
+                  'h-4 w-4 shrink-0 rounded-md border transition lg:h-5 lg:w-5 ' +
                   (off ? 'border-line bg-transparent' : 'border-transparent')
                 }
                 style={off ? undefined : swatch}
@@ -231,7 +237,7 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
                   selectSystem(selected === sys.id && selectedLayer === null ? null : sys.id, null)
                 }
                 className={
-                  'flex-1 py-0.5 text-left text-[15px] font-bold transition ' +
+                  'flex-1 py-0.5 text-left text-[12px] font-bold leading-tight transition lg:text-[15px] ' +
                   (off
                     ? 'text-muted/60 line-through'
                     : selected === sys.id && selectedLayer === null
@@ -272,7 +278,7 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
                       ? { background: NO_DATA_SWATCH_CSS }
                       : { background: rowColour }
                     return (
-                      <div key={r.label} className="flex items-center gap-2.5 pl-7">
+                      <div key={r.label} className="flex items-center gap-2 pl-4 lg:gap-2.5 lg:pl-7">
                         <button
                           onClick={() => setLayersVisible(mine, !rowOn)}
                           aria-pressed={rowOn}
@@ -289,7 +295,7 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
                           }
                           title={r.title}
                           className={
-                            'flex-1 text-left text-[13px] font-semibold transition ' +
+                            'flex-1 text-left text-[11px] font-semibold leading-tight transition lg:text-[13px] ' +
                             (!rowOn || off
                               ? 'text-muted/60 line-through'
                               : rowSelected
@@ -308,9 +314,9 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
         })}
       </div>
 
-      <div className="border-t border-line pt-3">
-        <div className="mb-2 text-sm font-bold text-muted">لایه‌ها</div>
-        <div className="flex flex-wrap gap-2">
+      <div className="border-t border-line pt-2 lg:pt-3">
+        <div className="mb-1.5 text-[11px] font-bold text-muted lg:mb-2 lg:text-sm">لایه‌ها</div>
+        <div className="flex flex-wrap gap-1.5 lg:gap-2">
           {LAYER_GROUPS.map((g) => {
             // A group is "on" while ANY member is visible, so the first click
             // always hides rather than resolving a half-state into a surprise.
@@ -322,7 +328,7 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
                 aria-pressed={on}
                 title={g.title}
                 className={
-                  'rounded-full px-3 py-1 text-[13px] font-bold transition ' +
+                  'rounded-full px-2 py-1 text-[11px] font-bold transition lg:px-3 lg:text-[13px] ' +
                   (on
                     ? 'bg-raised text-ink shadow-sm'
                     : 'bg-track text-muted/70 line-through')
@@ -343,20 +349,20 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
         would only ever offer nothing or everything. `Reassemble` returns it to
         zero in one click, which is the button behaviour worth keeping.
       */}
-      <div className="border-t border-line pt-3">
+      <div className="border-t border-line pt-2 lg:pt-3">
         <div className="mb-1 flex items-baseline justify-between">
-          <label htmlFor="explode" className="text-xs font-bold text-muted">
+          <label htmlFor="explode" className="text-[10px] font-bold text-muted lg:text-xs">
             نمای بازشده
           </label>
           {explode > 0 ? (
             <button
               onClick={() => setExplode(0)}
-              className="text-xs font-semibold text-muted transition hover:text-ink"
+              className="text-[10px] font-semibold text-muted transition hover:text-ink lg:text-xs"
             >
               بازچیدن
             </button>
           ) : (
-            <span className="text-sm font-bold tabular-nums text-muted">0%</span>
+            <span className="text-[11px] font-bold tabular-nums text-muted lg:text-sm">0%</span>
           )}
         </div>
         <input
@@ -377,12 +383,12 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
         loses its internal structure and the bowel becomes one mass — so this
         fades each surface where it faces you and leaves its edges solid.
       */}
-      <div className="border-t border-line pt-3">
+      <div className="border-t border-line pt-2 lg:pt-3">
         <div className="mb-1 flex items-baseline justify-between">
-          <label htmlFor="xray" className="text-xs font-bold text-muted">
+          <label htmlFor="xray" className="text-[10px] font-bold text-muted lg:text-xs">
             پرتو ایکس
           </label>
-          <span className="text-sm font-bold tabular-nums text-muted">{Math.round(xray * 100)}%</span>
+          <span className="text-[11px] font-bold tabular-nums text-muted lg:text-sm">{Math.round(xray * 100)}%</span>
         </div>
         <input
           id="xray"
@@ -417,12 +423,12 @@ export function StructurePanel({ footer }: { footer?: ReactNode }) {
         )}
       </div>
 
-      <div className="border-t border-line pt-3">
+      <div className="border-t border-line pt-2 lg:pt-3">
         <div className="mb-1 flex items-baseline justify-between">
-          <label htmlFor="hull" className="text-xs font-bold text-muted">
+          <label htmlFor="hull" className="text-[10px] font-bold text-muted lg:text-xs">
             پوسته بدن
           </label>
-          <span className="text-sm font-bold tabular-nums text-muted">
+          <span className="text-[11px] font-bold tabular-nums text-muted lg:text-sm">
             {Math.round(hullOpacity * 100)}%
           </span>
         </div>

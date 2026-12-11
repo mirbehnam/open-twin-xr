@@ -23,6 +23,7 @@ import {
   type MeshBVHOptions,
 } from 'three-mesh-bvh'
 import type { SystemId, SystemScore } from '../data/schema'
+import { structureNameFa } from '../data/structureNamesFa'
 import {
   stateForFma,
   styleForState,
@@ -2022,11 +2023,13 @@ ${
 
   /** Name a structure the way the readout should show it. */
   const describe = (s: StructureEntry) => {
-    const side = s.side ? ` (${s.side})` : ''
+    const side = s.side
+      ? ` (${s.side === 'left' ? 'چپ' : s.side === 'right' ? 'راست' : s.side})`
+      : ''
     // An attachment site is a footprint ON a bone, so saying only "Gracilis
     // muscle" while the pointer is over the tibia would be actively misleading.
-    const what = s.attachment ? ` — ${s.attachment}` : ''
-    return `${s.name}${what}${side}`
+    const what = s.attachment ? ` — ${structureNameFa(s.attachment)}` : ''
+    return `${structureNameFa(s.name)}${what}${side}`
   }
 
   /**
@@ -2223,7 +2226,13 @@ ${
           // Prefer the structure under the pointer over the group it was merged
           // into: "Biceps brachii (left)" rather than "musculoskeletal / muscle".
           const s = pick.structureId != null ? (structures?.[pick.structureId] ?? null) : null
-          setHoveredLabel(s ? describe(s) : (pick.group.label ?? null))
+          setHoveredLabel(
+            s
+              ? describe(s)
+              : pick.group.label
+                ? structureNameFa(pick.group.label)
+                : null,
+          )
           setHoverCursor(true, hoverToken)
           // The rim, straight to the uniform. No store, no re-render.
           hoverUniform.current.value = pick.structureId ?? -1

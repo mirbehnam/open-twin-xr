@@ -30,7 +30,7 @@ const PRESETS: { label: string; y: number; d: number; title: string }[] = [
 /** Matches the canonical standing height every atlas is normalised to. */
 const MAX_Y = 1.75
 
-export function FramingControls() {
+export function FramingControls({ compact = false }: { compact?: boolean } = {}) {
   const focusY = useTwin((s) => s.focusY)
   const setFocusY = useTwin((s) => s.setFocusY)
 
@@ -38,7 +38,12 @@ export function FramingControls() {
     // No edge anchoring and no width constant: `SceneDock` places this against the
     // right edge and owns the gap to the dock. The `right-[84px]` magic number that
     // used to sit in MaterialTuner existed only to clear this column.
-    <div className="pointer-events-auto flex max-h-full min-w-[150px] flex-col items-stretch gap-2.5 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-surface px-2.5 py-3 shadow-sm backdrop-blur">
+    <div
+      className={
+        'pointer-events-auto flex max-h-full flex-col items-stretch gap-2.5 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-surface px-2.5 py-3 shadow-sm backdrop-blur ' +
+        (compact ? 'w-full min-w-0' : 'min-w-[150px]')
+      }
+    >
       <div className="text-center text-xs font-bold text-muted/80">
         نما
       </div>

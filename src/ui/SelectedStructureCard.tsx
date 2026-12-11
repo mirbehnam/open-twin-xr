@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTwin } from '../store'
 import { structureTerm } from '../scene/structureEntry'
 import { definitionFor, type Definition } from '../data/definitions'
+import { structureNameFa } from '../data/structureNamesFa'
 
 /**
  * What the viewer has selected, named precisely — and credited precisely.
@@ -75,12 +76,17 @@ export function SelectedStructureCard() {
     <div className="flex flex-col gap-1.5 rounded-2xl border border-line bg-panel p-3 backdrop-blur-panel">
       <div className="flex items-baseline justify-between gap-2">
         <div className="min-w-0 text-[12px] font-medium leading-tight text-ink">
-          {entry.name}
-          {entry.side && <span className="text-muted"> · {entry.side}</span>}
+          {structureNameFa(entry.name)}
+          {entry.side && (
+            <span className="text-muted">
+              {' '}
+              · {entry.side === 'left' ? 'چپ' : entry.side === 'right' ? 'راست' : entry.side}
+            </span>
+          )}
         </div>
         {entry.attachment && (
           <span className="shrink-0 text-[9px] uppercase tracking-wide text-muted">
-            {entry.attachment}
+            {structureNameFa(entry.attachment)}
           </span>
         )}
       </div>

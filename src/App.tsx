@@ -4,6 +4,7 @@ import { useTwin } from './store'
 import { BodyScene } from './scene/BodyScene'
 import { StructurePanel } from './ui/StructurePanel'
 import { SceneDock, SceneDockBody } from './ui/SceneDock'
+import { FramingControls } from './ui/FocusSlider'
 import { CanvasKeyboardShell } from './ui/CanvasKeyboardShell'
 import { ParametricPanel } from './ui/ParametricPanel'
 import { SourcesButton } from './ui/SourcesModal'
@@ -93,8 +94,8 @@ export default function App() {
         licence note; see `OsfLogo.tsx`, it is a trade mark and not MIT.
       */}
       {/* The body gets the room. Everything beside it is a control for it. */}
-      <main className="grid flex-1 min-h-0 grid-cols-1 gap-3 px-3 pb-3 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-5 lg:px-6 lg:pb-6">
-        <div className="relative min-h-[52vh] overflow-hidden rounded-3xl border border-line bg-panel lg:min-h-0">
+      <main className="grid flex-1 min-h-0 grid-cols-[140px_minmax(0,1fr)] gap-2 px-2 pb-2 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-5 lg:px-6 lg:pb-6">
+        <div className="relative col-start-2 row-start-1 min-h-0 overflow-hidden rounded-3xl border border-line bg-panel lg:col-start-1">
           {/* The 3D view is wrapped rather than bare so it can be focused and
               driven from the keyboard — see `CanvasKeyboardShell`, and note the
               warning there that this makes the view OPERABLE without making it
@@ -112,7 +113,7 @@ export default function App() {
           <SceneDock />
         </div>
 
-        <div className="flex max-h-[42vh] flex-col gap-3 overflow-y-auto lg:max-h-none">
+        <div className="col-start-1 row-start-1 flex min-h-0 flex-col gap-2 overflow-y-auto lg:col-start-2 lg:max-h-none lg:gap-3">
           <ViewerModeSwitch />
           {/* The anatomy controls have nothing to control in the parametric
               mode — there are no systems, layers or structures — so the shape
@@ -125,6 +126,9 @@ export default function App() {
             </>
           )}
           {parametric ? <ParametricPanel /> : <StructurePanel footer={<SceneDockBody />} />}
+          <div className="lg:hidden">
+            <FramingControls compact />
+          </div>
           <div className="mt-auto flex items-center justify-between gap-2 px-1 pb-1" dir="rtl">
             <p className="text-[10px] leading-relaxed text-muted/60">
               BodyParts3D · HuBMAP HRA — CC BY 4.0

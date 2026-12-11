@@ -37,7 +37,7 @@ import { MaterialTuner } from './MaterialTuner'
  */
 export function SceneDock() {
   return (
-    <div className="pointer-events-none absolute inset-2.5 z-20 flex items-start justify-end">
+    <div className="scene-dock pointer-events-none absolute inset-2.5 z-20 flex items-start justify-end">
       <FramingControls />
     </div>
   )

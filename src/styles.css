@@ -140,6 +140,17 @@ body {
   touch-action: none;
 }
 
+/*
+ * On phones the view controls live in the left-hand panel (see App.tsx), where
+ * they are reachable without covering the body. The floating copy is the
+ * desktop presentation and would otherwise be wider than the canvas itself.
+ */
+@media (max-width: 1023px) {
+  .scene-dock {
+    display: none;
+  }
+}
+
 .scene-canvas-shell:focus-visible {
   outline: 2px solid #5ad2a8;
   outline-offset: -2px;
