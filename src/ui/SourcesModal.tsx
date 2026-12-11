@@ -70,6 +70,13 @@ const OTHER_RESOURCES = [
 /** Donor sex, as the registry stores it, in Persian. */
 const SEX_FA: Record<string, string> = { male: 'مرد', female: 'زن' }
 
+/** Systems named on the organ-overlay rows, where the registry uses an id. */
+const SYSTEM_FA: Record<string, string> = {
+  cardiovascular: 'دستگاه گردش خون',
+  nervous: 'دستگاه عصبی',
+  sensory: 'دستگاه حسی',
+}
+
 /** Bytes as MB or GB, decimal, matching what the build tools print. */
 function size(bytes: number): string {
   return bytes >= 1e9 ? `${(bytes / 1e9).toFixed(2)} GB` : `${(bytes / 1e6).toFixed(1)} MB`
@@ -215,7 +222,9 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
   const labelCounts = new Map<string, number>()
   for (const a of atlases) labelCounts.set(a.label, (labelCounts.get(a.label) ?? 0) + 1)
   const titleOf = (a: AnatomySource) =>
-    (labelCounts.get(a.label) ?? 0) > 1 ? `${a.label} (${a.donor.sex})` : a.label
+    (labelCounts.get(a.label) ?? 0) > 1
+      ? `${a.label} (${SEX_FA[a.donor.sex] ?? a.donor.sex})`
+      : a.label
 
   /**
    * A native `<dialog>`, for what it brings rather than for novelty: Esc to
@@ -403,7 +412,7 @@ export function SourcesDialog({ open, onClose }: { open: boolean; onClose: () =>
             <ModelCard
               key={o.id}
               title={`${o.icon} ${o.label}`}
-              subtitle={`${o.system} · ${o.instances.length === 1 ? 'یک نمونه' : `${o.instances.length} نمونه`}${
+              subtitle={`${SYSTEM_FA[o.system] ?? o.system} · ${o.instances.length === 1 ? 'یک نمونه' : `${o.instances.length} نمونه`}${
                 o.animation ? ` · متحرک (${o.animation.name})` : ''
               }`}
               licence={o.licence}
