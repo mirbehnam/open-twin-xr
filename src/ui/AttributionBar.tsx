@@ -354,7 +354,7 @@ export function OrganOverlayRow() {
       {heartOn && (
         <div className="rounded-xl border border-line bg-panel/60 px-2.5 py-2 text-[11px]">
           <div className="flex items-baseline justify-between">
-            <span className="text-muted">Heart rate</span>
+            <span className="text-muted">ضربان قلب</span>
             <span className="tabular-nums font-semibold">
               {bpm} <span className="font-normal text-muted">bpm</span>
             </span>
@@ -366,18 +366,19 @@ export function OrganOverlayRow() {
             step={1}
             value={bpm}
             onChange={(e) => setBpm(Number(e.target.value))}
-            aria-label="Heart rate in beats per minute"
+            aria-label="ضربان قلب بر حسب ضربه در دقیقه"
             className="mt-1.5 w-full accent-[#c4362a]"
           />
           <div className="mt-1 flex justify-between text-[9px] text-muted/70 tabular-nums">
             <span>{BPM_RANGE.min}</span>
-            <span>{(60 / bpm).toFixed(2)} s / cycle</span>
+            <span>{(60 / bpm).toFixed(2)} ثانیه / چرخه</span>
             <span>{BPM_RANGE.max}</span>
           </div>
           <p className="mt-1.5 text-[9px] leading-snug text-muted/80">
-            Playback rate, not a measurement — the 25 phases are measured, the timing is not.
-            Rising rate shortens diastole more than systole in a real heart; this scales the
-            whole cycle evenly.
+            این عدد سرعت پخش است، نه یک اندازه‌گیری؛ ۲۵ فاز حرکت اندازه‌گیری شده‌اند
+            اما زمان‌بندی آن‌ها از این کنترل می‌آید. در قلب واقعی، افزایش ضربان
+            دیاستول را بیشتر از سیستول کوتاه می‌کند؛ اینجا کل چرخه به‌طور یکنواخت
+            مقیاس می‌شود.
           </p>
           <p className="mt-1 text-[9px] leading-snug text-muted/60">{heart.note}</p>
         </div>
