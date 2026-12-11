@@ -107,12 +107,12 @@ export function StructurePanel() {
   const allVisible = hiddenSystems.length === 0
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl border border-line bg-panel p-4 backdrop-blur-panel">
+    <div className="flex flex-col gap-3 rounded-3xl border border-line bg-panel p-5 backdrop-blur-panel">
       <div className="flex items-baseline justify-between">
-        <h3 className="text-sm font-semibold text-ink">آناتومی</h3>
+        <h3 className="text-xl font-black text-ink">آناتومی</h3>
         <button
           onClick={() => setAllSystems(!allVisible, allIds)}
-          className="text-[11px] text-muted transition hover:text-ink"
+          className="text-sm font-bold text-muted transition hover:text-ink"
         >
           {allVisible ? 'پنهان کردن همه' : 'نمایش همه'}
         </button>
@@ -123,7 +123,7 @@ export function StructurePanel() {
           a blend. See src/scene/anatomyPalette.ts. Hidden in Interpretation
           because that view has its own categorical legend. */}
       {viewerMode === 'viewer' && (
-      <div className="flex gap-0.5 rounded-full bg-track p-0.5 text-[11px]">
+      <div className="flex gap-0.5 rounded-full bg-track p-0.5 text-sm font-bold">
         {(['anatomical', 'metrics'] as const).map((m) => (
           <button
             key={m}
@@ -131,15 +131,15 @@ export function StructurePanel() {
             aria-pressed={colourMode === m}
             title={
               m === 'anatomical'
-                ? 'Tissue colours — red muscle, ivory bone. A metric shows as a glow.'
-                : 'Colour by the supplied per-system metric — measured blue-grey scale.'
+                ? 'رنگ بافت‌ها — ماهیچه قرمز و استخوان روشن. داده‌ها به صورت درخشش نمایش داده می‌شوند.'
+                : 'رنگ‌آمیزی بر اساس داده‌های هر دستگاه — مقیاس خاکستری‌آبی.'
             }
             className={
-              'flex-1 rounded-full px-2 py-1 capitalize transition ' +
+              'flex-1 rounded-full px-2 py-1.5 capitalize transition ' +
               (colourMode === m ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:text-ink')
             }
           >
-            {m}
+            {m === 'anatomical' ? 'آناتومیکی' : 'سنجه‌ای'}
           </button>
         ))}
       </div>
@@ -148,7 +148,7 @@ export function StructurePanel() {
       {/* Hover readout. Reserves its line so the panel does not jump.
 
           Deliberately NOT a live region — see the one below. */}
-      <div className="min-h-[18px] text-[11px] leading-tight text-ink/70">
+      <div className="min-h-[22px] text-sm font-semibold leading-tight text-ink/70">
         {hovered ?? <span className="text-muted">روی یک اندام نگه دارید تا نام آن نمایش داده شود</span>}
       </div>
 
@@ -188,7 +188,7 @@ export function StructurePanel() {
             : ''}
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         {systems.map((sys) => {
           const off = hiddenSystems.includes(sys.id)
           // The swatch is a legend, so it has to agree with what the body is
@@ -213,13 +213,13 @@ export function StructurePanel() {
           const swatch = noData ? { background: NO_DATA_SWATCH_CSS } : { background: colour }
           return (
             <div key={sys.id} className="flex flex-col gap-1">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
               <button
                 onClick={() => toggleSystem(sys.id)}
                 aria-pressed={!off}
                 title={off ? `نمایش ${systemName(sys.id, sys.name)}` : `پنهان کردن ${systemName(sys.id, sys.name)}`}
                 className={
-                  'h-3.5 w-3.5 shrink-0 rounded-[4px] border transition ' +
+                  'h-5 w-5 shrink-0 rounded-md border transition ' +
                   (off ? 'border-line bg-transparent' : 'border-transparent')
                 }
                 style={off ? undefined : swatch}
@@ -230,12 +230,12 @@ export function StructurePanel() {
                   selectSystem(selected === sys.id && selectedLayer === null ? null : sys.id, null)
                 }
                 className={
-                  'flex-1 text-left text-[12px] transition ' +
+                  'flex-1 py-0.5 text-left text-[15px] font-bold transition ' +
                   (off
                     ? 'text-muted/60 line-through'
                     : selected === sys.id && selectedLayer === null
-                      ? 'font-medium text-ink'
-                      : 'text-ink/80 hover:text-ink')
+                      ? 'font-black text-ink'
+                      : 'text-ink/85 hover:text-ink')
                 }
               >
                 {systemName(sys.id, sys.name)}
@@ -271,13 +271,13 @@ export function StructurePanel() {
                       ? { background: NO_DATA_SWATCH_CSS }
                       : { background: rowColour }
                     return (
-                      <div key={r.label} className="flex items-center gap-2 pl-5">
+                      <div key={r.label} className="flex items-center gap-2.5 pl-7">
                         <button
                           onClick={() => setLayersVisible(mine, !rowOn)}
                           aria-pressed={rowOn}
-                          title={rowOn ? `Hide ${r.label.toLowerCase()}` : `Show ${r.label.toLowerCase()}`}
+                          title={rowOn ? `پنهان کردن ${r.label}` : `نمایش ${r.label}`}
                           className={
-                            'h-2.5 w-2.5 shrink-0 rounded-[3px] border transition ' +
+                            'h-3.5 w-3.5 shrink-0 rounded-[4px] border transition ' +
                             (rowOn ? 'border-transparent' : 'border-line bg-transparent')
                           }
                           style={rowOn ? rowSwatch : undefined}
@@ -288,12 +288,12 @@ export function StructurePanel() {
                           }
                           title={r.title}
                           className={
-                            'flex-1 text-left text-[11px] transition ' +
+                            'flex-1 text-left text-[13px] font-semibold transition ' +
                             (!rowOn || off
                               ? 'text-muted/60 line-through'
                               : rowSelected
-                                ? 'font-medium text-ink'
-                                : 'text-ink/60 hover:text-ink')
+                                ? 'font-bold text-ink'
+                                : 'text-ink/70 hover:text-ink')
                           }
                         >
                           {r.label}
@@ -308,8 +308,8 @@ export function StructurePanel() {
       </div>
 
       <div className="border-t border-line pt-3">
-        <div className="mb-1.5 text-[10px] uppercase tracking-wide text-muted">لایه‌ها</div>
-        <div className="flex flex-wrap gap-1">
+        <div className="mb-2 text-sm font-bold text-muted">لایه‌ها</div>
+        <div className="flex flex-wrap gap-2">
           {LAYER_GROUPS.map((g) => {
             // A group is "on" while ANY member is visible, so the first click
             // always hides rather than resolving a half-state into a surprise.
@@ -321,7 +321,7 @@ export function StructurePanel() {
                 aria-pressed={on}
                 title={g.title}
                 className={
-                  'rounded-full px-2.5 py-0.5 text-[11px] transition ' +
+                  'rounded-full px-3 py-1 text-[13px] font-bold transition ' +
                   (on
                     ? 'bg-raised text-ink shadow-sm'
                     : 'bg-track text-muted/70 line-through')
@@ -344,18 +344,18 @@ export function StructurePanel() {
       */}
       <div className="border-t border-line pt-3">
         <div className="mb-1 flex items-baseline justify-between">
-          <label htmlFor="explode" className="text-[10px] uppercase tracking-wide text-muted">
+          <label htmlFor="explode" className="text-xs font-bold text-muted">
             نمای بازشده
           </label>
           {explode > 0 ? (
             <button
               onClick={() => setExplode(0)}
-              className="text-[10px] text-muted transition hover:text-ink"
+              className="text-xs font-semibold text-muted transition hover:text-ink"
             >
               بازچیدن
             </button>
           ) : (
-            <span className="text-[11px] tabular-nums text-muted">0%</span>
+            <span className="text-sm font-bold tabular-nums text-muted">0%</span>
           )}
         </div>
         <input
@@ -378,10 +378,10 @@ export function StructurePanel() {
       */}
       <div className="border-t border-line pt-3">
         <div className="mb-1 flex items-baseline justify-between">
-          <label htmlFor="xray" className="text-[10px] uppercase tracking-wide text-muted">
+          <label htmlFor="xray" className="text-xs font-bold text-muted">
             پرتو ایکس
           </label>
-          <span className="text-[11px] tabular-nums text-muted">{Math.round(xray * 100)}%</span>
+          <span className="text-sm font-bold tabular-nums text-muted">{Math.round(xray * 100)}%</span>
         </div>
         <input
           id="xray"
@@ -390,7 +390,7 @@ export function StructurePanel() {
           max={100}
           value={Math.round(xray * 100)}
           onChange={(e) => setXray(Number(e.target.value) / 100)}
-          title="See into organs: fades each surface where it faces you, keeping its silhouette solid"
+          title="دیدن درون اندام‌ها: سطح روبه‌رو شفاف و لبه‌ها ثابت می‌مانند"
           className="w-full accent-[#4f9c84]"
         />
         {/*
@@ -403,9 +403,9 @@ export function StructurePanel() {
           <button
             onClick={() => setSmoothTransparency(!smoothTransparency)}
             aria-pressed={smoothTransparency}
-            title="Refract the gut instead of dithering it — smoother, but costs a render pass"
+            title="نمای شفاف‌تر روده به‌جای نقطه‌چین؛ نرم‌تر اما پرهزینه‌تر"
             className={
-              'mt-1.5 w-full rounded-full px-2.5 py-0.5 text-[10px] transition ' +
+              'mt-1.5 w-full rounded-full px-2.5 py-1 text-xs font-bold transition ' +
               (smoothTransparency
                 ? 'bg-raised text-ink shadow-sm'
                 : 'bg-track text-muted/70 hover:text-ink')
@@ -418,10 +418,10 @@ export function StructurePanel() {
 
       <div className="border-t border-line pt-3">
         <div className="mb-1 flex items-baseline justify-between">
-          <label htmlFor="hull" className="text-[10px] uppercase tracking-wide text-muted">
+          <label htmlFor="hull" className="text-xs font-bold text-muted">
             پوسته بدن
           </label>
-          <span className="text-[11px] tabular-nums text-muted">
+          <span className="text-sm font-bold tabular-nums text-muted">
             {Math.round(hullOpacity * 100)}%
           </span>
         </div>

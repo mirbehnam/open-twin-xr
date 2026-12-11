@@ -463,9 +463,9 @@ export function SourcesButton() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="mt-3 w-full rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] text-muted transition hover:text-ink"
+        className="text-[10px] text-muted/70 underline decoration-dotted underline-offset-2 transition hover:text-ink"
       >
-        All models and sources
+        منابع مدل‌ها
       </button>
       <SourcesDialog open={open} onClose={() => setOpen(false)} />
     </>

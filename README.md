@@ -30,7 +30,8 @@ the framing column, and the required attribution beside it](docs/preview.png)
 The `smartlab-version` branch adapts this viewer for the Persian **Smart Lab**
 learning platform:
 
-- Persian product title and a mobile-friendly, RTL header.
+- The viewer drops its own header when embedded; the Smart Lab platform supplies
+  the title and back navigation, leaving more room for the body.
 - Relative asset paths so the build can be embedded under
   `/labs/anatomy/` instead of only at the site root.
 - The bundled BodyParts3D atlas is the default source, with the HRA male atlas

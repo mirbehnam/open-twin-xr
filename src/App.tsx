@@ -2,13 +2,11 @@ import { useEffect } from 'react'
 import { loadTwin } from './data/adapter'
 import { useTwin } from './store'
 import { BodyScene } from './scene/BodyScene'
-import { XREnterButton } from './ui/XREnterButton'
-import { AtlasAttribution } from './ui/AttributionBar'
 import { StructurePanel } from './ui/StructurePanel'
 import { SceneDock } from './ui/SceneDock'
 import { CanvasKeyboardShell } from './ui/CanvasKeyboardShell'
-import { SelectedStructureCard } from './ui/SelectedStructureCard'
 import { ParametricPanel } from './ui/ParametricPanel'
+import { SourcesButton } from './ui/SourcesModal'
 import {
   InterpretationEvidencePanel,
   InterpretationFooter,
@@ -94,18 +92,6 @@ export default function App() {
         lockup says so before the product name does. The logo carries its own
         licence note; see `OsfLogo.tsx`, it is a trade mark and not MIT.
       */}
-      <header className="flex shrink-0 items-center justify-between gap-3 px-3 pt-3 pb-2 lg:px-6 lg:pt-5 lg:pb-3">
-        <div className="flex min-w-0 items-center gap-3.5" dir="rtl">
-          <div className="min-w-0 text-right">
-            <h1 className="truncate text-lg font-semibold leading-tight">آناتومی بدن</h1>
-            <div className="truncate text-[11px] text-muted">
-              نمایشگر سه‌بعدی بدن انسان &middot; آزمایشگاه هوشمند
-            </div>
-          </div>
-        </div>
-        <XREnterButton />
-      </header>
-
       {/* The body gets the room. Everything beside it is a control for it. */}
       <main className="grid flex-1 min-h-0 grid-cols-1 gap-3 px-3 pb-3 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-5 lg:px-6 lg:pb-6">
         <div className="relative min-h-[52vh] overflow-hidden rounded-3xl border border-line bg-panel lg:min-h-0">
@@ -139,11 +125,12 @@ export default function App() {
             </>
           )}
           {parametric ? <ParametricPanel /> : <StructurePanel />}
-          {/* Between the anatomy controls and the credits, because it is both:
-              it names what is selected and it states that structure's OWN
-              licence where that differs from the atlas's. See the file. */}
-          <SelectedStructureCard />
-          <AtlasAttribution />
+          <div className="mt-auto flex items-center justify-between gap-2 px-1 pb-1" dir="rtl">
+            <p className="text-[10px] leading-relaxed text-muted/60">
+              BodyParts3D · HuBMAP HRA — CC BY 4.0
+            </p>
+            <SourcesButton />
+          </div>
         </div>
       </main>
       {viewerMode === 'interpretation' && <InterpretationFooter />}
