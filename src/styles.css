@@ -141,13 +141,35 @@ body {
 }
 
 /*
- * On phones the view controls live in the left-hand panel (see App.tsx), where
- * they are reachable without covering the body. The floating copy is the
- * desktop presentation and would otherwise be wider than the canvas itself.
+ * On phones the view controls are a narrow, separate card on the right of the
+ * canvas. The anatomy panel stays on the left; the shell's back/board buttons
+ * read the card's bottom edge (see `lab-loader.ts`) and sit underneath it.
  */
 @media (max-width: 1023px) {
   .scene-dock {
-    display: none;
+    inset: auto 8px auto auto;
+    top: 8px;
+    right: 8px;
+    display: flex;
+  }
+
+  .scene-dock .framing-panel {
+    width: 112px;
+    min-width: 0;
+    max-height: calc(100dvh - 120px);
+    padding: 8px 6px;
+    gap: 6px;
+    border-radius: 16px;
+  }
+
+  .scene-dock .framing-panel > div:first-child {
+    font-size: 11px;
+  }
+
+  .scene-dock .framing-panel button {
+    padding: 5px 6px;
+    font-size: 12px;
+    line-height: 1.15;
   }
 }
 

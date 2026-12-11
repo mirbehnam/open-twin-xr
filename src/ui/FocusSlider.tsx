@@ -40,50 +40,57 @@ export function FramingControls({ compact = false }: { compact?: boolean } = {})
     // used to sit in MaterialTuner existed only to clear this column.
     <div
       className={
-        'pointer-events-auto flex max-h-full flex-col items-stretch gap-2.5 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-surface px-2.5 py-3 shadow-sm backdrop-blur ' +
+        'framing-panel pointer-events-auto flex max-h-full flex-col items-stretch gap-2.5 overflow-y-auto overscroll-contain rounded-3xl border border-line bg-surface px-2.5 py-3 shadow-sm backdrop-blur ' +
         (compact ? 'w-full min-w-0' : 'min-w-[150px]')
       }
     >
       <div className="text-center text-xs font-bold text-muted/80">
         نما
       </div>
-      <div className="flex flex-col gap-1">
-        {PRESETS.map((p) => {
-          // Nearest preset wins the highlight, so the label reflects where the
-          // camera actually is after a free pan.
-          const nearest = PRESETS.reduce((a, b) =>
-            Math.abs(b.y - focusY) < Math.abs(a.y - focusY) ? b : a,
-          )
-          const active = nearest.label === p.label && Math.abs(p.y - focusY) < 0.12
-          return (
-            <button
-              key={p.label}
-              onClick={() => setFocusY(p.y, p.d)}
-              title={p.title}
-              aria-pressed={active}
-              className={
-                'rounded-lg px-3 py-1.5 text-sm font-bold leading-tight transition ' +
-                (active ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:bg-raised/60 hover:text-ink')
-              }
-            >
-              {p.label}
-            </button>
-          )
-        })}
-      </div>
+      <div className="flex items-stretch gap-1.5" dir="ltr">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {PRESETS.map((p) => {
+            // Nearest preset wins the highlight, so the label reflects where the
+            // camera actually is after a free pan.
+            const nearest = PRESETS.reduce((a, b) =>
+              Math.abs(b.y - focusY) < Math.abs(a.y - focusY) ? b : a,
+            )
+            const active = nearest.label === p.label && Math.abs(p.y - focusY) < 0.12
+            return (
+              <button
+                key={p.label}
+                onClick={() => setFocusY(p.y, p.d)}
+                title={p.title}
+                aria-pressed={active}
+                className={
+                  'rounded-lg px-3 py-1.5 text-sm font-bold leading-tight transition ' +
+                  (active ? 'bg-raised text-ink shadow-sm' : 'text-muted hover:bg-raised/60 hover:text-ink')
+                }
+              >
+                {p.label}
+              </button>
+            )
+          })}
+        </div>
 
-      <div className="flex h-44 items-center justify-center">
-        {/* A range input rotated to run bottom-to-top, so dragging up moves the
-            view up the body rather than inverting the mental model. */}
-        <input
-          aria-label="تمرکز ارتفاع بدن"
-          type="range"
-          min={0}
-          max={Math.round(MAX_Y * 100)}
-          value={Math.round(focusY * 100)}
-          onChange={(e) => setFocusY(Number(e.target.value) / 100, null)}
-          className="h-1.5 w-36 origin-center -rotate-90 accent-[#4f9c84]"
-        />
+        {/*
+          The height slider sits BESIDE the presets, on the panel's right edge,
+          rather than under them. Stacked, it made the card tall enough to cover
+          most of a phone screen; side by side the six presets set the height.
+        */}
+        <div className="flex w-6 shrink-0 items-center justify-center">
+          {/* A range input rotated to run bottom-to-top, so dragging up moves the
+              view up the body rather than inverting the mental model. */}
+          <input
+            aria-label="تمرکز ارتفاع بدن"
+            type="range"
+            min={0}
+            max={Math.round(MAX_Y * 100)}
+            value={Math.round(focusY * 100)}
+            onChange={(e) => setFocusY(Number(e.target.value) / 100, null)}
+            className="h-1.5 w-36 origin-center -rotate-90 accent-[#4f9c84]"
+          />
+        </div>
       </div>
 
       <CameraButtons />
